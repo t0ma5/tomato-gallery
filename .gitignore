@@ -11,7 +11,6 @@
 replay_pid*.log
 *.jks
 keystore.properties
-/Simple-Commons/
 /app/src/proprietary/assets/pesdk_android_license
 /app/src/proprietary/assets/vesdk_android_license
 fastlane/fastlane.json

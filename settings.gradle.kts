@@ -18,11 +18,9 @@ rootProject.name = "Simple-Gallery"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
 
-val simpleCommonsDir = rootDir.resolve("Simple-Commons")
-if (simpleCommonsDir.exists()) {
-    includeBuild("Simple-Commons") {
-        dependencySubstitution {
-            substitute(module("com.github.SimpleMobileTools:Simple-Commons")).using(project(":commons"))
-        }
+// Commons is vendored in Simple-Commons/ (upstream 9e60e2479 plus our edits). Never pulled from JitPack.
+includeBuild("Simple-Commons") {
+    dependencySubstitution {
+        substitute(module("com.github.SimpleMobileTools:Simple-Commons")).using(project(":commons"))
     }
 }

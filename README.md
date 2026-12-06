@@ -91,9 +91,9 @@ Release APKs come from `assembleFossRelease` (local and GitHub Actions). Names:
 | Room | 2.8.4 |
 | Local JDK | 25 (do not point Gradle at JDK 17) |
 | CI JDK | Temurin 17 |
-| Commons | `SimpleMobileTools/Simple-Commons` @ `9e60e2479`, patched by `python scripts/patch_commons.py` |
+| Commons | Vendored in `Simple-Commons/` (from `SimpleMobileTools/Simple-Commons` @ `9e60e2479`, with our changes) |
 
-Checkout Simple-Commons next to the app (gitignored `Simple-Commons/`), run `python scripts/patch_commons.py`, then `./gradlew assembleFossRelease`. When that directory exists, Gradle `includeBuild`s it instead of the JitPack AAR. Sign with gitignored `keystore.properties` and `app/keystore.jks` (GitHub secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
+Commons lives in this repo under `Simple-Commons/`, and Gradle `includeBuild`s it. Edit it there like app code. Build with `./gradlew assembleFossRelease`. Sign with gitignored `keystore.properties` and `app/keystore.jks` (GitHub secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
 
 <div style="display:flex; gap:8px; flex-wrap:wrap;">
 <img alt="Albums" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.jpeg" width="22%">
