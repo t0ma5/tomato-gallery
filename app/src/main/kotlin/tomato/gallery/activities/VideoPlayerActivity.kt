@@ -384,6 +384,7 @@ open class VideoPlayerActivity : SimpleActivity(), SeekBar.OnSeekBarChangeListen
             binding.bottomVideoTimeHolder.videoTogglePlayPause.beVisible()
             mDuration = (mExoPlayer!!.duration / 1000).toInt()
             binding.bottomVideoTimeHolder.videoSeekbar.max = mDuration
+            binding.bottomVideoTimeHolder.videoSeekbar.setTimeStateDescription(mCurrTime, mDuration)
             binding.bottomVideoTimeHolder.videoDuration.text = mDuration.getFormattedDuration()
             setPosition(mCurrTime)
 
@@ -631,6 +632,10 @@ open class VideoPlayerActivity : SimpleActivity(), SeekBar.OnSeekBarChangeListen
         ChromeMotion.slide(binding.bottomVideoTimeHolder.root, isFullScreen, upward = false)
         ChromeMotion.slide(binding.videoBottomGradient, isFullScreen, upward = false)
         binding.bottomVideoTimeHolder.videoSeekbar.setOnSeekBarChangeListener(if (mIsFullscreen) null else this)
+        if (!mIsFullscreen) {
+            // the listener was off while the bar was hidden, so the spoken time may be stale
+            binding.bottomVideoTimeHolder.videoSeekbar.apply { setTimeStateDescription(progress, mDuration) }
+        }
         arrayOf(
             binding.bottomVideoTimeHolder.videoPrevFile,
             binding.bottomVideoTimeHolder.videoNextFile,
@@ -798,6 +803,7 @@ open class VideoPlayerActivity : SimpleActivity(), SeekBar.OnSeekBarChangeListen
     }
 
     override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+        seekBar?.setTimeStateDescription(progress, mDuration)
         if (mExoPlayer != null && fromUser) {
             setPosition(progress)
             resetPlayWhenReady()

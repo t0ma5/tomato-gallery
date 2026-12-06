@@ -341,7 +341,8 @@ class SearchActivity : SimpleActivity(), MediaOperationsListener {
                 return@deleteFiles
             }
 
-            mAllMedia.removeAll { filtered.map { it.path }.contains((it as? Medium)?.path) }
+            val deletedPaths = filtered.mapTo(HashSet()) { it.path }
+            mAllMedia.removeAll { it is Medium && deletedPaths.contains(it.path) }
 
             ensureBackgroundThread {
                 val useRecycleBin = config.useRecycleBin

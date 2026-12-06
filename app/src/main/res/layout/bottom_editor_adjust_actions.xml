@@ -20,6 +20,7 @@
             android:id="@+id/adjust_brightness_label"
             android:layout_width="108dp"
             android:layout_height="wrap_content"
+            android:labelFor="@+id/adjust_brightness"
             android:text="@string/brightness"
             android:textColor="@android:color/white"
             android:textSize="15sp" />
@@ -45,6 +46,7 @@
             android:id="@+id/adjust_contrast_label"
             android:layout_width="108dp"
             android:layout_height="wrap_content"
+            android:labelFor="@+id/adjust_contrast"
             android:text="@string/contrast"
             android:textColor="@android:color/white"
             android:textSize="15sp" />
@@ -70,6 +72,7 @@
             android:id="@+id/adjust_saturation_label"
             android:layout_width="108dp"
             android:layout_height="wrap_content"
+            android:labelFor="@+id/adjust_saturation"
             android:text="@string/saturation"
             android:textColor="@android:color/white"
             android:textSize="15sp" />
@@ -95,6 +98,7 @@
             android:id="@+id/adjust_temperature_label"
             android:layout_width="108dp"
             android:layout_height="wrap_content"
+            android:labelFor="@+id/adjust_temperature"
             android:text="@string/temperature"
             android:textColor="@android:color/white"
             android:textSize="15sp" />

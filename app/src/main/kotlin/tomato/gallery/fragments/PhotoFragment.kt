@@ -26,6 +26,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.RelativeLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.exifinterface.media.ExifInterface.*
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -142,6 +144,18 @@ class PhotoFragment : ViewPagerFragment() {
             motionPhotoSurface.setOnClickListener { toggleMotionPhoto() }
             instantPrevItem.setOnClickListener { listener?.goToPrevItem() }
             instantNextItem.setOnClickListener { listener?.goToNextItem() }
+
+            // TalkBack: the page is one item named after the file. The image views lie on top of each other,
+            // left visible they would be read twice.
+            arrayOf(subsamplingView, gesturesView, gifView).forEach {
+                it.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            photoHolder.contentDescription = mMedium.name
+            ViewCompat.replaceAccessibilityAction(photoHolder, AccessibilityActionCompat.ACTION_CLICK, getString(R.string.a11y_toggle_controls)) { _, _ ->
+                photoClicked()
+                true
+            }
+            ViewCompat.setScreenReaderFocusable(photoDetails, true)
 
             instantPrevItem.parentView = container
             instantNextItem.parentView = container

@@ -926,6 +926,33 @@ class DirectoryAdapter(
                 }
             }
         }
+        setupReorderActions(view, holder)
+    }
+
+    // TalkBack can't drag the handle, so while reordering every folder gets Move up / Move down in its actions menu.
+    // They go through onRowMoved like a drag does, and the new order is saved the same way when the action mode closes.
+    private fun setupReorderActions(view: View, holder: ViewHolder) {
+        (view.getTag(R.id.dir_drag_handle) as? IntArray)?.forEach { ViewCompat.removeAccessibilityAction(view, it) }
+        view.setTag(R.id.dir_drag_handle, null)
+        if (!isDragAndDropping) {
+            return
+        }
+
+        val moveUp = ViewCompat.addAccessibilityAction(view, activity.getString(R.string.a11y_move_up)) { _, _ -> moveFolderBy(holder, -1) }
+        val moveDown = ViewCompat.addAccessibilityAction(view, activity.getString(R.string.a11y_move_down)) { _, _ -> moveFolderBy(holder, 1) }
+        view.setTag(R.id.dir_drag_handle, intArrayOf(moveUp, moveDown))
+    }
+
+    private fun moveFolderBy(holder: ViewHolder, offset: Int): Boolean {
+        val from = holder.adapterPosition
+        val to = from + offset
+        if (!isDragAndDropping || from !in dirs.indices || to !in dirs.indices) {
+            return false
+        }
+
+        onRowMoved(from, to)
+        recyclerView.scrollToPosition(to)
+        return true
     }
 
     override fun onRowMoved(fromPosition: Int, toPosition: Int) {

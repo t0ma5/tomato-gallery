@@ -111,6 +111,9 @@ class MediaAdapter(
                 setupSection(itemView, tmbItem as ThumbnailSection)
             }
         }
+        if (tmbItem is Medium) {
+            holder.itemView.setLongClickActionLabel(if (allowLongPress) activity.getString(R.string.a11y_select) else null)
+        }
         bindViewHolder(holder)
         FluidMotion.attachPress(holder.itemView)
     }
@@ -207,7 +210,10 @@ class MediaAdapter(
 
     override fun getItemSelectionKey(position: Int) = (media.getOrNull(position) as? Medium)?.path?.hashCode()
 
-    override fun getItemKeyPosition(key: Int) = media.indexOfFirst { (it as? Medium)?.path?.hashCode() == key }
+    override fun getItemKeyPosition(key: Int): Int {
+        ensureKeyIndex()
+        return keyPositions[key] ?: -1
+    }
 
     override fun onActionModeCreated() {}
 
@@ -737,17 +743,26 @@ class MediaAdapter(
                 }
 
                 val fileDirItems = ArrayList<FileDirItem>(selectedPaths.size)
-                val removeMedia = ArrayList<Medium>()
-                val positions = getSelectedItemPositions()
+                val removePaths = HashSet<String>(selectedKeys.size * 2)
+                val positions = ArrayList<Int>(selectedKeys.size)
 
                 selectedPaths.forEach { path ->
                     fileDirItems.add(FileDirItem(path, path.getFilenameFromPath()))
                 }
                 getSelectedItems().forEach { medium ->
-                    removeMedia.add(medium)
+                    removePaths.add(medium.path)
                 }
 
-                media.removeAll(removeMedia)
+                // one pass over the list: a lookup per selected item froze select-all on big folders
+                media.forEachIndexed { index, item ->
+                    if (item is Medium && removePaths.contains(item.path)) {
+                        positions.add(index)
+                    }
+                }
+
+                media.removeAll { it is Medium && removePaths.contains(it.path) }
+                keyIndexSize = -1
+                enableInstantLoad()
                 listener?.tryDeleteFiles(fileDirItems, skipRecycleBin)
                 listener?.updateMediaGridDecoration(media)
                 removeSelectedItems(positions)
@@ -766,6 +781,7 @@ class MediaAdapter(
     // a colliding key resolves to nothing rather than to the wrong file.
     private var keyIndex = HashMap<Int, Medium>()
     private var collidingKeys = HashSet<Int>()
+    private var keyPositions = HashMap<Int, Int>()
     private var keyIndexSource: ArrayList<ThumbnailItem>? = null
     private var keyIndexSize = -1
 
@@ -774,16 +790,22 @@ class MediaAdapter(
             return
         }
         val index = HashMap<Int, Medium>(media.size)
+        val positions = HashMap<Int, Int>(media.size)
         val collisions = HashSet<Int>()
-        media.forEach { item ->
-            val medium = item as? Medium ?: return@forEach
+        media.forEachIndexed { position, item ->
+            val medium = item as? Medium ?: return@forEachIndexed
             val key = medium.path.hashCode()
             val existing = index.put(key, medium)
             if (existing != null && existing.path != medium.path) {
                 collisions.add(key)
             }
+            // first position wins, as indexOfFirst did
+            if (!positions.containsKey(key)) {
+                positions[key] = position
+            }
         }
         keyIndex = index
+        keyPositions = positions
         collidingKeys = collisions
         keyIndexSource = media
         keyIndexSize = media.size
@@ -975,6 +997,7 @@ class MediaAdapter(
         ThumbnailSectionBinding.bind(view).apply {
             thumbnailSection.text = section.title
             thumbnailSection.setTextColor(textColor)
+            ViewCompat.setAccessibilityHeading(thumbnailSection, true)
         }
     }
 

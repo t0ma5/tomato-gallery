@@ -47,6 +47,8 @@ class MyWidgetProvider : AppWidgetProvider() {
                     setVisibleIf(R.id.widget_folder_name, config.showWidgetFolderName)
                     setTextColor(R.id.widget_folder_name, config.widgetTextColor)
                     setText(R.id.widget_folder_name, context.getFolderNameFromPath(it.folderPath))
+                    // TalkBack: the whole widget is one button, name it even when the folder name is hidden
+                    setContentDescription(android.R.id.background, context.getFolderNameFromPath(it.folderPath))
                 }
 
                 val path = context.directoryDB.getDirectoryThumbnail(it.folderPath)

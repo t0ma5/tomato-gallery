@@ -115,12 +115,14 @@
     <tomato.gallery.views.InstantItemSwitch
         android:id="@+id/instant_prev_item"
         android:layout_width="1dp"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:contentDescription="@string/previous" />
 
     <tomato.gallery.views.InstantItemSwitch
         android:id="@+id/instant_next_item"
         android:layout_width="1dp"
         android:layout_height="match_parent"
-        android:layout_alignParentEnd="true" />
+        android:layout_alignParentEnd="true"
+        android:contentDescription="@string/next" />
 
 </RelativeLayout>

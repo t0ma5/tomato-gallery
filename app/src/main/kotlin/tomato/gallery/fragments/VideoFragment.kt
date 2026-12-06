@@ -14,6 +14,7 @@ import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.SeekBar
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import androidx.media3.common.*
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.ContentDataSource
@@ -41,6 +42,7 @@ import tomato.gallery.extensions.mediumExtra
 import tomato.gallery.extensions.mute
 import tomato.gallery.extensions.parseFileChannel
 import tomato.gallery.extensions.setClickActionLabel
+import tomato.gallery.extensions.setTimeStateDescription
 import tomato.gallery.extensions.unmute
 import tomato.gallery.helpers.*
 import tomato.gallery.interfaces.PlaybackSpeedListener
@@ -141,6 +143,10 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
             bottomVideoTimeHolder.videoPlaybackSpeed.setClickActionLabel(getString(R.string.playback_speed))
             videoHolder.setOnClickListener { toggleFullscreen() }
             videoPreview.setOnClickListener { toggleFullscreen() }
+            // TalkBack: the page is one item named after the file, the preview under it stays silent
+            videoHolder.contentDescription = "${mMedium.name}, ${getString(R.string.a11y_video)}"
+            videoHolder.setClickActionLabel(getString(R.string.a11y_toggle_controls))
+            ViewCompat.setScreenReaderFocusable(videoDetails, true)
             videoSurfaceFrame.controller.settings.swallowDoubleTaps = true
             bottomVideoTimeHolder.videoPlaybackSpeed.setOnClickListener { showPlaybackSpeedPicker() }
             bottomVideoTimeHolder.videoToggleMute.setOnClickListener {
@@ -164,8 +170,6 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
             mSeekBar = bottomVideoTimeHolder.videoSeekbar
             mPlaybackSpeedPill = playbackSpeedPill
             mSeekBar.setOnSeekBarChangeListener(this@VideoFragment)
-            // adding an empty click listener just to avoid ripple animation at toggling fullscreen
-            mSeekBar.setOnClickListener { }
 
             mTimeHolder = bottomVideoTimeHolder.videoTimeHolder
             mCurrTimeView = bottomVideoTimeHolder.videoCurrTime
@@ -383,6 +387,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
 
     private fun setupTimeHolder() {
         mSeekBar.max = mDuration
+        mSeekBar.setTimeStateDescription(mSeekBar.progress, mDuration)
         binding.bottomVideoTimeHolder.videoDuration.text = mDuration.getFormattedDuration()
         setupTimer()
     }
@@ -608,6 +613,10 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
         }
 
         mSeekBar.setOnSeekBarChangeListener(if (mIsFullscreen) null else this)
+        if (!mIsFullscreen) {
+            // the listener was off while the bar was hidden, so the spoken time may be stale
+            mSeekBar.setTimeStateDescription(mSeekBar.progress, mDuration)
+        }
         arrayOf(
             binding.bottomVideoTimeHolder.videoCurrTime,
             binding.bottomVideoTimeHolder.videoDuration,
@@ -670,6 +679,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
     }
 
     override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+        seekBar.setTimeStateDescription(progress, mDuration)
         if (fromUser) {
             if (mExoPlayer != null) {
                 if (!mWasPlayerInited) {

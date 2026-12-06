@@ -516,4 +516,13 @@
     <string name="video_skip_back">Skip back</string>
     <string name="video_skip_forward">Skip forward</string>
     <string name="change_selected_photos">Change selected photos</string>
+
+    <!-- TalkBack only, never shown on screen -->
+    <string name="a11y_toggle_controls">Show or hide controls</string>
+    <string name="a11y_video_position">Video position</string>
+    <string name="a11y_time_of_duration">%1$s of %2$s</string>    <!-- 1:02 of 3:40 -->
+    <string name="a11y_brush_size">Brush size</string>
+    <string name="a11y_move_up">Move up</string>
+    <string name="a11y_move_down">Move down</string>
+    <string name="a11y_select">Select</string>
 </resources>

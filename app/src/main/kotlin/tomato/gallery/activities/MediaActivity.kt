@@ -29,7 +29,6 @@ import com.simplemobiletools.commons.views.MyRecyclerView
 import tomato.gallery.R
 import tomato.gallery.adapters.MediaAdapter
 import tomato.gallery.asynctasks.GetMediaAsynctask
-import tomato.gallery.databases.GalleryDatabase
 import tomato.gallery.databinding.ActivityMediaBinding
 import tomato.gallery.dialogs.*
 import tomato.gallery.extensions.*
@@ -254,7 +253,6 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
             config.tempSkipDeleteConfirmation = false
             config.tempSkipRecycleBin = false
             unregisterFileUpdateListener()
-            GalleryDatabase.destroyInstance()
         }
 
         mTempShowHiddenHandler.removeCallbacksAndMessages(null)
@@ -1084,7 +1082,8 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
         if (shouldUseSystemTrash() && !skipRecycleBin && !filtered.first().path.startsWith(recycleBinPath)) {
             trashPathsWithSystem(filtered.map { it.path } as ArrayList<String>) { ok ->
                 if (ok) {
-                    mMedia.removeAll { filtered.map { item -> item.path }.contains((it as? Medium)?.path) }
+                    val trashedPaths = filtered.mapTo(HashSet()) { item -> item.path }
+                    mMedia.removeAll { it is Medium && trashedPaths.contains(it.path) }
                     runOnUiThread {
                         getMediaAdapter()?.updateMedia(mMedia)
                         if (mMedia.none { it is Medium }) {
@@ -1148,7 +1147,8 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
                 return@deleteFiles
             }
 
-            mMedia.removeAll { filtered.map { it.path }.contains((it as? Medium)?.path) }
+            val deletedPaths = filtered.mapTo(HashSet()) { it.path }
+            mMedia.removeAll { it is Medium && deletedPaths.contains(it.path) }
 
             ensureBackgroundThread {
                 val useRecycleBin = config.useRecycleBin

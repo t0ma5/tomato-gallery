@@ -11,6 +11,12 @@ object ChromeMotion {
                 ?: view.height.toFloat().takeIf { it > 0f }
                 ?: (56f * view.resources.displayMetrics.density)
             val target = if (hidden) (if (upward) -travel else travel) else 0f
+            // With Reduce Motion the bar stays in place at alpha 0, so take it out of TalkBack's reach while hidden
+            view.importantForAccessibility = if (hidden) {
+                View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            } else {
+                View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+            }
             if (FluidMotion.isReducedMotion(view.context)) {
                 view.translationY = 0f
                 view.alpha = if (hidden) 0f else 1f

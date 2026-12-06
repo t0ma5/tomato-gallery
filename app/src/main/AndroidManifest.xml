@@ -53,6 +53,11 @@
         android:theme="@style/AppTheme"
         tools:replace="android:label,android:allowBackup">
 
+        <!-- the cropper library ships its own exported activity; only CropImageView is used -->
+        <activity
+            android:name="com.canhub.cropper.CropImageActivity"
+            tools:node="remove" />
+
         <activity
             android:name=".activities.SplashActivity"
             android:exported="false"
@@ -112,7 +117,6 @@
                 <action android:name="com.android.camera.action.REVIEW" />
                 <action android:name="android.provider.action.REVIEW" />
 
-                <category android:name="android.intent.category.BROWSABLE" />
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data android:mimeType="image/*" />

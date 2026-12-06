@@ -41,6 +41,7 @@ import com.simplemobiletools.commons.dialogs.SecurityDialog
 import com.simplemobiletools.commons.extensions.*
 import com.simplemobiletools.commons.helpers.*
 import com.simplemobiletools.commons.models.FAQItem
+import tomato.gallery.helpers.InternalNonce
 import tomato.gallery.helpers.PATH
 import tomato.gallery.helpers.putInternalNonce
 import com.simplemobiletools.commons.models.FileDirItem
@@ -261,6 +262,8 @@ fun Activity.setAs(path: String) {
 }
 
 fun Activity.openPath(path: String, forceChooser: Boolean, extras: HashMap<String, Boolean> = HashMap()) {
+    // lets our own exported viewer honour REAL_FILE_PATH and the extras if this implicit intent comes back to us
+    InternalNonce.trustPathOnce(path)
     openPathIntent(path, forceChooser, BuildConfig.APPLICATION_ID, extras = extras)
 }
 

@@ -244,6 +244,13 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
         // and untrusted callers can't point it at private or PIN-protected files.
         val trusted = intent.isTrustedInternal()
         trustedRealPath = if (trusted) intent.getStringExtra(REAL_FILE_PATH)?.takeIf { it.isNotEmpty() } else null
+        // Other apps can't legitimately send file:// since API 24; from outside it would only borrow our all-files access.
+        if (!trusted && uri!!.scheme == "file") {
+            toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+            finish()
+            return
+        }
+
         if (!trusted && !isAllowedUntrustedInput(uri!!)) {
             toast(R.string.invalid_image_path)
             finish()
@@ -303,32 +310,6 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
     private fun isOwnAuthority(target: Uri): Boolean {
         val authority = target.authority ?: return false
         return authority == BuildConfig.APPLICATION_ID || authority.startsWith("${BuildConfig.APPLICATION_ID}.")
-    }
-
-    private fun isInsideAppPrivateDirs(path: String): Boolean {
-        if (path.isEmpty()) {
-            return false
-        }
-        val target = try {
-            File(path).canonicalPath
-        } catch (_: Exception) {
-            return true
-        }
-        val roots = ArrayList<String>()
-        applicationInfo.dataDir?.let { roots.add(it) }
-        filesDir?.parentFile?.let { roots.add(it.path) }
-        cacheDir?.let { roots.add(it.path) }
-        externalCacheDir?.parentFile?.let { roots.add(it.path) }
-        getExternalFilesDir(null)?.parentFile?.let { roots.add(it.path) }
-        createDeviceProtectedStorageContext().dataDir?.let { roots.add(it.path) }
-        return roots.any { root ->
-            val canonicalRoot = try {
-                File(root).canonicalPath
-            } catch (_: Exception) {
-                root
-            }.trimEnd('/')
-            canonicalRoot.isNotEmpty() && (target == canonicalRoot || target.startsWith("$canonicalRoot/"))
-        }
     }
 
     private fun isForbiddenUntrustedPath(path: String): Boolean {

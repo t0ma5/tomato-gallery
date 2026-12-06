@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
 import android.provider.MediaStore
 import android.text.Html
 import android.view.MotionEvent
@@ -28,6 +29,8 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
     private var mMedium: Medium? = null
     private var mIsFullScreen = false
     private var mIsFromGallery = false
+    private var mIsTrustedCaller: Boolean? = null
+    private var mWasLockedFolderOpened = false
     private var mFragment: ViewPagerFragment? = null
     private var mUri: Uri? = null
     private var mOriginalBrightness: Float? = null
@@ -166,14 +169,57 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
             "com.android.externalstorage.documents"
         )
 
+        // PhotoActivity and VideoActivity are exported: extras that pick a file or skip a check count only for our own launches
+        if (mIsTrustedCaller == null) {
+            mIsTrustedCaller = intent.isTrustedInternal() || InternalNonce.consumeTrustedPath(intent.getStringExtra(REAL_FILE_PATH))
+        }
+        val trusted = mIsTrustedCaller == true
+        val ownPath = if (isOwnAuthority(mUri!!)) getOwnProviderPath(mUri!!) else null
+
+        if (!trusted) {
+            val rawPath = when {
+                mUri!!.scheme == "file" -> mUri!!.path
+                isOwnAuthority(mUri!!) -> ownPath
+                else -> applicationContext.getRealPathFromURI(mUri!!)
+            } ?: ""
+
+            // checked on the canonical path, so "..", "//" or a symlink can't dodge the hidden and locked folder checks
+            val targetPath = try {
+                if (rawPath.isEmpty()) "" else File(rawPath).canonicalPath
+            } catch (_: Exception) {
+                rawPath
+            }
+
+            val isHidden = targetPath.isNotEmpty() && (targetPath.isThisOrParentFolderHidden() || File(targetPath.getParentPath(), NOMEDIA).exists())
+            val isHiddenLocked = isHidden && config.isHiddenPasswordProtectionOn && !config.shouldShowHidden
+            if ((isOwnAuthority(mUri!!) && ownPath == null) || isInsideAppPrivateDirs(targetPath) || isHiddenLocked) {
+                toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                finish()
+                return
+            }
+
+            val lockedFolder = getProtectedFolder(targetPath)
+            if (lockedFolder != null && !mWasLockedFolderOpened) {
+                handleLockedFolderOpening(lockedFolder) { success ->
+                    if (success) {
+                        mWasLockedFolderOpened = true
+                        checkIntent(savedInstanceState)
+                    } else {
+                        finish()
+                    }
+                }
+                return
+            }
+        }
+
         var filename = getFilenameFromUri(mUri!!)
-        mIsFromGallery = intent.getBooleanExtra(IS_FROM_GALLERY, false)
+        mIsFromGallery = trusted && intent.getBooleanExtra(IS_FROM_GALLERY, false)
         if (mIsFromGallery && filename.isVideoFast() && config.openVideosOnSeparateScreen) {
             launchVideoPlayer()
             return
         }
 
-        if (intent.extras?.containsKey(REAL_FILE_PATH) == true) {
+        if (trusted && intent.extras?.containsKey(REAL_FILE_PATH) == true) {
             val realPath = intent.extras!!.getString(REAL_FILE_PATH)
             if (realPath != null && getDoesFilePathExist(realPath)) {
                 val isFileFolderHidden = (File(realPath).isHidden || File(realPath.getParentPath(), NOMEDIA).exists() || realPath.contains("/."))
@@ -202,10 +248,10 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
             }
             return
         } else {
-            val realPath = applicationContext.getRealPathFromURI(mUri!!) ?: ""
+            val realPath = ownPath ?: applicationContext.getRealPathFromURI(mUri!!) ?: ""
             val isFileFolderHidden = (File(realPath).isHidden || File(realPath.getParentPath(), NOMEDIA).exists() || realPath.contains("/."))
             val preventShowingHiddenFile = (isRPlus() && !isExternalStorageManager()) && isFileFolderHidden
-            if (trustedUri && !preventShowingHiddenFile) {
+            if ((trustedUri || ownPath != null) && !preventShowingHiddenFile) {
                 if (realPath != mUri.toString() && realPath.isNotEmpty() && mUri!!.authority != "mms" && filename.contains('.') && getDoesFilePathExist(realPath)) {
                     if (isFileTypeVisible(realPath)) {
                         binding.bottomActions.root.beGone()
@@ -296,16 +342,57 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
         }
     }
 
+    private fun isOwnAuthority(target: Uri): Boolean {
+        val authority = target.authority ?: return false
+        return target.scheme == "content" && (authority == BuildConfig.APPLICATION_ID || authority.startsWith("${BuildConfig.APPLICATION_ID}."))
+    }
+
+    /** File behind one of our own FileProvider uris, for the two roots that hold shared storage (see provider_paths.xml). */
+    private fun getOwnProviderPath(target: Uri): String? {
+        val segments = target.pathSegments
+        if (segments.size < 2) {
+            return null
+        }
+        val root = when (segments[0]) {
+            "external_files" -> Environment.getExternalStorageDirectory().path
+            "storage" -> "/storage"
+            else -> return null
+        }
+        return try {
+            val canonicalRoot = File(root).canonicalPath
+            File(root, segments.drop(1).joinToString("/")).canonicalPath.takeIf { it.startsWith("$canonicalRoot/") }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun getProtectedFolder(path: String): String? {
+        var current = path.trimEnd('/')
+        while (current.isNotEmpty() && current != "/") {
+            if (config.isFolderProtected(current)) {
+                return current
+            }
+            val slash = current.lastIndexOf('/')
+            if (slash <= 0) {
+                break
+            }
+            current = current.substring(0, slash)
+        }
+        return null
+    }
+
     private fun openViewPager(path: String) {
-        if (!intent.getBooleanExtra(IS_FROM_GALLERY, false)) {
+        if (!mIsFromGallery) {
             MediaActivity.mMedia.clear()
         }
+        val trusted = mIsTrustedCaller == true
         runOnUiThread {
             hideKeyboard()
             Intent(this, ViewPagerActivity::class.java).apply {
                 putInternalNonce()
-                putExtra(SKIP_AUTHENTICATION, mIsFromGallery && intent.getBooleanExtra(SKIP_AUTHENTICATION, false))
-                putExtra(SHOW_FAVORITES, intent.getBooleanExtra(SHOW_FAVORITES, false))
+                // an outside caller never skips the folder lock, unless the folder was unlocked here a moment ago
+                putExtra(SKIP_AUTHENTICATION, mWasLockedFolderOpened || (mIsFromGallery && intent.getBooleanExtra(SKIP_AUTHENTICATION, false)))
+                putExtra(SHOW_FAVORITES, trusted && intent.getBooleanExtra(SHOW_FAVORITES, false))
                 putExtra(IS_VIEW_INTENT, true)
                 putExtra(IS_FROM_GALLERY, mIsFromGallery)
                 putExtra(PATH, path)

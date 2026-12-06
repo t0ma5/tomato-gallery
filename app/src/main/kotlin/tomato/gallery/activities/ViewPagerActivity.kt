@@ -27,6 +27,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.RelativeLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.ViewCompat
 import androidx.exifinterface.media.ExifInterface
 import androidx.print.PrintHelper
 import androidx.viewpager.widget.ViewPager
@@ -86,6 +87,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
     private var mSlideshowMoveBackwards = false
     private var mSlideshowMedia = mutableListOf<Medium>()
     private var mRestoredPath = ""
+    private var mIsPathFromMediaStore = false
     private var mAreSlideShowMediaVisible = false
 
     private var mTemporarilyShowHiddenForView = false
@@ -371,6 +373,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                     cursor = contentResolver.query(uri, proj, null, null, null)
                     if (cursor?.moveToFirst() == true) {
                         mPath = cursor.getStringValue(Images.Media.DATA)
+                        mIsPathFromMediaStore = true
                     }
                 }
             } finally {
@@ -391,6 +394,13 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
 
         if (trusted && intent.extras?.containsKey(REAL_FILE_PATH) == true) {
             mPath = intent.extras!!.getString(REAL_FILE_PATH)!!
+        }
+
+        // exported (REVIEW): an outside caller must not reach the recycle bin or any other app-private file
+        if (!trusted && (isInsideAppPrivateDirs(mPath) || isInsideAppPrivateDirs(getPortraitPath()))) {
+            toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+            finish()
+            return
         }
 
         // recreated (dark mode toggle, process death): reopen on the file that was on screen, not the intent's
@@ -414,7 +424,9 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
         if (mPath.isPortrait() && getPortraitPath() == "") {
             val newIntent = Intent(this, ViewPagerActivity::class.java)
             newIntent.putExtras(intent!!.extras!!)
-            newIntent.putInternalNonce()
+            if (trusted) {
+                newIntent.putInternalNonce()
+            }
             newIntent.putExtra(PORTRAIT_PATH, mPath)
             newIntent.putExtra(PATH, "${mPath.getParentPath().getParentPath()}/${mPath.getFilenameFromPath()}")
 
@@ -502,7 +514,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
             }
         }
 
-        if (intent.action == "com.android.camera.action.REVIEW") {
+        // never store a path an outside caller made up: only our own launches and paths MediaStore itself returned
+        if ((trusted || mIsPathFromMediaStore) && intent.action == "com.android.camera.action.REVIEW") {
             ensureBackgroundThread {
                 if (mediaDB.getMediaFromPath(mPath).isEmpty()) {
                     val filename = mPath.getFilenameFromPath()
@@ -1115,10 +1128,17 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
         val favoriteIcon =
             if (medium.isFavorite) com.simplemobiletools.commons.R.drawable.ic_star_vector else com.simplemobiletools.commons.R.drawable.ic_star_outline_vector
         binding.bottomActions.bottomFavorite.setImageResource(favoriteIcon)
+        // TalkBack: say what a tap does now, like the grid star. The More sheet shows the same text.
+        binding.bottomActions.bottomFavorite.contentDescription = getString(
+            if (medium.isFavorite) com.simplemobiletools.commons.R.string.remove_from_favorites else com.simplemobiletools.commons.R.string.add_to_favorites
+        )
 
         val hideIcon =
             if (medium.isHidden()) com.simplemobiletools.commons.R.drawable.ic_unhide_vector else com.simplemobiletools.commons.R.drawable.ic_hide_vector
         binding.bottomActions.bottomToggleFileVisibility.setImageResource(hideIcon)
+        binding.bottomActions.bottomToggleFileVisibility.contentDescription = getString(
+            if (medium.isHidden()) com.simplemobiletools.commons.R.string.unhide else com.simplemobiletools.commons.R.string.hide
+        )
 
         binding.bottomActions.bottomChangeOrientation.setImageResource(getChangeOrientationIcon())
         syncMoreSheet()
@@ -1723,6 +1743,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                 action = Intent.ACTION_VIEW
                 setDataAndType(newUri, mimeType)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                // implicit intent: no nonce, VideoActivity trusts these extras through the remembered path
+                InternalNonce.trustPathOnce(path)
                 putExtra(IS_FROM_GALLERY, true)
                 putExtra(REAL_FILE_PATH, path)
                 putExtra(SHOW_PREV_ITEM, binding.viewPager.currentItem != 0)
@@ -1790,6 +1812,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
         if (mPos != position) {
             mPos = position
             updateActionbarTitle()
+            // TalkBack announces a changed pane title, so a swipe says which file is on screen now
+            getCurrentMedium()?.let { ViewCompat.setAccessibilityPaneTitle(binding.viewPager, it.name) }
             refreshMenuItems()
             scheduleSwipe()
         }

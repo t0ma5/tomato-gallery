@@ -30,7 +30,6 @@ import com.simplemobiletools.commons.views.MyRecyclerView
 import tomato.gallery.BuildConfig
 import tomato.gallery.R
 import tomato.gallery.adapters.DirectoryAdapter
-import tomato.gallery.databases.GalleryDatabase
 import tomato.gallery.databinding.ActivityMainBinding
 import tomato.gallery.dialogs.ChangeSortingDialog
 import tomato.gallery.dialogs.ChangeViewTypeDialog
@@ -311,7 +310,6 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
 
             if (!config.showAll) {
                 mLastMediaFetcher?.shouldStop = true
-                GalleryDatabase.destroyInstance()
             }
         }
     }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import tomato.gallery.R
 import tomato.gallery.databinding.EditorFilterItemBinding
@@ -42,11 +43,14 @@ class FiltersAdapter(val context: Context, val filterItems: ArrayList<FilterItem
             binding.apply {
                 editorFilterItemLabel.text = filterItem.name
                 editorFilterItemThumbnail.setImageBitmap(filterItem.bitmap)
-                editorFilterItemThumbnail.background = if (getCurrentFilter() == filterItem) {
+                val isCurrent = getCurrentFilter() == filterItem
+                editorFilterItemThumbnail.background = if (isCurrent) {
                     strokeBackground
                 } else {
                     null
                 }
+                // TalkBack: the border alone does not say which filter is on
+                ViewCompat.setStateDescription(root, if (isCurrent) context.getString(R.string.a11y_selected) else null)
 
                 root.setOnClickListener {
                     setCurrentFilter(adapterPosition)
