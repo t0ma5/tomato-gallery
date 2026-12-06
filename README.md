@@ -58,6 +58,7 @@ The original Simple Gallery Pro workflow, plus a new completely FOSS editor, OCR
 - **Strip metadata** — Remove GPS or all EXIF from photos, or when sharing (multi-select and videos too; files that cannot be stripped are skipped). Shared JPEGs also lose the hidden EXIF thumbnail, XMP, IPTC and any appended data; colors and orientation stay.
 - **Select photos** — On Android 14+ the gallery works with "Select photos" access and doesn't ask again on every start. Settings → Change selected photos reopens the picker.
 - **App lock on return** — Every screen asks again after the 5-minute grace period, counted from when you left the app.
+- **Safe with other apps** — Other apps can't open locked folders or the Recycle Bin through the viewer, borrow the gallery's storage access through the editor, or add files to its database.
 
 **Motion**
 - **Fluid viewer** — Swipe down tracks the photo and springs closed or back. Open and back scale from the thumbnail. Viewer bars slide and keep the old gradient. Favorite, share, edit, and delete stay on the bar; the rest sit in a More sheet. Editor tools slide up from the icon that opened them. Grid tiles scale on press. Slideshow yields to a touch. Animator duration scale 0 uses fades only.
@@ -66,6 +67,7 @@ The original Simple Gallery Pro workflow, plus a new completely FOSS editor, OCR
 
 **Accessibility**
 - **TalkBack** — Photos, videos and folders read their name, type, length, favorite and item count, and say when they are selected. The thumbnail favorite star has a label and a bigger tap area. Video controls (play/pause, mute, previous, next, speed, skip) are labeled.
+- **TalkBack in the viewer and editor** — Viewer pages read the file name and announce the next one on swipe. The seek bar reads the time ("1:02 of 3:40"), favorite and hide say their state, and editor sliders and the active filter are labeled. Folders reorder with Move up and Move down. Viewer bar buttons have 48dp tap targets.
 
 **No nags**
 - No donation prompts.
@@ -81,7 +83,7 @@ Release APKs come from `assembleFossRelease` (local and GitHub Actions). Names:
 
 | Item | Value |
 | --- | --- |
-| App version | 1.4 (versionCode 105) |
+| App version | 1.5 (versionCode 106) |
 | minSdk | 26 |
 | targetSdk / compileSdk | 36 (Android 16) |
 | JVM bytecode | 17 |

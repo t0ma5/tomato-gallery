@@ -144,6 +144,13 @@ jobs:
           overwrite_files: true
           generate_release_notes: true
           body: |
+            ## New in 1.5
+
+            1. **Safer with other apps** — Other apps can no longer open locked folders or the Recycle Bin through the viewer, borrow the gallery's storage access through the editor or the cropper, or add made-up files to its database. Opening and editing from Files, other galleries and the camera work as before.
+            2. **TalkBack** — Viewer pages read the file name and announce the next one when you swipe. The play button, seek bar ("1:02 of 3:40"), favorite and hide state, editor sliders, brush size and the active filter are labeled. Folders can be reordered with Move up and Move down. Date headers are headings, hidden viewer bars can't be focused, and viewer bar buttons have bigger tap targets.
+            3. **Big folders** — Select all and delete in a folder with thousands of photos no longer freezes the app.
+            4. **Stability** — No crash when you leave the app while a widget update, delete or folder scan is still running.
+
             ## New in 1.4
 
             1. **SD card and USB drives** — Delete, move, rename and restore ask for folder access again, instead of looking done while nothing changed. A restore that needs access continues after you grant it.

@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.5 *(2026-12-06)*
+
+- Other apps can no longer open locked folders or the Recycle Bin through the viewer, use the gallery's storage access through the editor or cropper, or add files to its database
+- TalkBack: viewer pages read the file name and announce page changes; play button, seek bar time, favorite and hide state, editor sliders, brush size and active filter are labeled
+- TalkBack: folders reorder with Move up / Move down; date headers are headings; hidden viewer bars can't be focused; bigger viewer bar tap targets
+- Select all and delete in very big folders no longer freezes the app
+- No crash when leaving the app while a widget update, delete or scan is still running
+
 ## Version 1.4 *(2026-11-11)*
 
 - SD card and USB drives: delete, move, rename and restore ask for folder access again instead of failing quietly

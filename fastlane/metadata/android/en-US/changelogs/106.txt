@@ -1,0 +1,6 @@
+• Other apps can't open locked folders or the Recycle Bin through the viewer
+• Editor and cropper no longer lend storage access to other apps
+• TalkBack: viewer, seek bar, favorite/hide state, editor sliders, filters
+• TalkBack: Move up / Move down to reorder folders
+• Select all + delete no longer freezes big folders
+• No crash when leaving the app during a widget update or delete
