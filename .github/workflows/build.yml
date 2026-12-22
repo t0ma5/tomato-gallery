@@ -144,6 +144,12 @@ jobs:
           overwrite_files: true
           generate_release_notes: true
           body: |
+            ## New in 1.5.1
+
+            1. **Empty Recycle Bin** — Emptying the bin no longer shows "unknown error" after it worked.
+            2. **Failed deletes** — When a file can't be deleted from Search, a folder delete or the duplicate finder, its Recycle Bin copy is removed again, so the photo no longer ends up in both places. Folder delete and the duplicate finder now show an error too.
+            3. **Viewer** — A photo that couldn't be deleted comes back in its place with an error instead of staying hidden, also with random sorting.
+
             ## New in 1.5
 
             1. **Safer with other apps** — Other apps can no longer open locked folders or the Recycle Bin through the viewer, borrow the gallery's storage access through the editor or the cropper, or add made-up files to its database. Opening and editing from Files, other galleries and the camera work as before.

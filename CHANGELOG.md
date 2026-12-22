@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.5.1 *(2026-12-23)*
+
+- Emptying the Recycle Bin no longer shows "unknown error" after it worked
+- Search, folder delete and the duplicate finder: a file that could not be deleted no longer leaves a second copy in the Recycle Bin
+- Viewer: a photo that could not be deleted comes back in its place with an error, also with random sorting
+- Folder delete and the duplicate finder show an error when a delete fails
+
 ## Version 1.5 *(2026-12-06)*
 
 - Other apps can no longer open locked folders or the Recycle Bin through the viewer, use the gallery's storage access through the editor or cropper, or add files to its database

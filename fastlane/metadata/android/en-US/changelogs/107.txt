@@ -1,0 +1,3 @@
+• Emptying the Recycle Bin no longer shows a false error
+• A failed delete in Search, folders or duplicates leaves no second copy in the bin
+• Viewer: a photo that couldn't be deleted comes back, with an error
