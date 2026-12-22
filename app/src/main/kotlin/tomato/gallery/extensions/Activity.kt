@@ -954,6 +954,7 @@ fun BaseSimpleActivity.handleMediaAccess(reselect: Boolean = false, callback: (g
     }
 }
 
+/** [callback] runs on the UI thread, only once the bin is emptied. */
 fun BaseSimpleActivity.emptyTheRecycleBin(callback: (() -> Unit)? = null) {
     ensureBackgroundThread {
         try {
@@ -963,9 +964,14 @@ fun BaseSimpleActivity.emptyTheRecycleBin(callback: (() -> Unit)? = null) {
             tagsDB.deleteTagsWithPrefix("$RECYCLE_BIN/")
             directoryDB.deleteRecycleBin()
             toast(com.simplemobiletools.commons.R.string.recycle_bin_emptied)
-            callback?.invoke()
         } catch (e: Exception) {
             toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+            return@ensureBackgroundThread
+        }
+
+        // callers close the screen with an animation, which throws off the UI thread
+        runOnUiThread {
+            callback?.invoke()
         }
     }
 }
