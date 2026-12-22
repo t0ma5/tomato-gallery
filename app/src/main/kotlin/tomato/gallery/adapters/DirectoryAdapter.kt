@@ -278,9 +278,13 @@ class DirectoryAdapter(
                                     activity.directoryDB.updateDirectoryAfterRename(firstDir.tmb, firstDir.name, firstDir.path, sourcePath)
                                     // media, favorites, tags, date takens, subfolders and folder locks follow the folder
                                     activity.onFolderMoved(sourcePath, firstDir.path)
-                                    listener?.refreshItems()
                                 } catch (e: Exception) {
                                     activity.showErrorToast(e)
+                                }
+
+                                // outside the try: a failed refresh is not a failed rename
+                                activity.runOnUiThread {
+                                    listener?.refreshItems()
                                 }
                             }
                         }

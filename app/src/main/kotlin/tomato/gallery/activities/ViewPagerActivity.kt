@@ -1474,6 +1474,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                     return@checkManageMediaOrHandleSAFDialogSdk30
                 }
 
+                val position = mMediaFiles.indexOfFirst { it.path == path }
                 mIgnoredPaths.add(fileDirItem.path)
                 val media = mMediaFiles.filter { !mIgnoredPaths.contains(it.path) } as ArrayList<Medium>
                 if (media.isNotEmpty()) {
@@ -1495,9 +1496,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                                     mIgnoredPaths.remove(fileDirItem.path)
                                     if (undoable.isEmpty()) {
                                         // the original is still there, its bin copy was rolled back: show it again
-                                        toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
-                                        mPath = path
-                                        refreshViewPager(refetchPosition = true)
+                                        showUndeletedMedium(currentMedium, position)
                                     } else if (media.isEmpty()) {
                                         deleteDirectoryIfEmpty()
                                         finish()
@@ -1513,21 +1512,40 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                             }
                         }
                     } else {
-                        toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                        showUndeletedMedium(currentMedium, position)
                     }
                 }
             }
         } else {
-            handleDeletion(fileDirItem)
+            handleDeletion(currentMedium, fileDirItem)
         }
     }
 
-    private fun handleDeletion(fileDirItem: FileDirItem) {
+    // A delete failed after the pager already dropped the item. Put it back by hand: a refetch is skipped with random sorting.
+    private fun showUndeletedMedium(medium: Medium, position: Int) {
+        runOnUiThread {
+            if (isFinishing || isDestroyed) {
+                return@runOnUiThread
+            }
+
+            toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+            mIgnoredPaths.remove(medium.path)
+            val media = ArrayList(mMediaFiles)
+            if (media.none { it.path == medium.path }) {
+                media.add(position.coerceIn(0, media.size), medium)
+            }
+            mPath = medium.path
+            refreshUI(media, true)
+        }
+    }
+
+    private fun handleDeletion(medium: Medium, fileDirItem: FileDirItem) {
         checkManageMediaOrHandleSAFDialogSdk30(fileDirItem.path) {
             if (!it) {
                 return@checkManageMediaOrHandleSAFDialogSdk30
             }
 
+            val position = mMediaFiles.indexOfFirst { it.path == medium.path }
             mIgnoredPaths.add(fileDirItem.path)
             val media = mMediaFiles.filter { !mIgnoredPaths.contains(it.path) } as ArrayList<Medium>
             if (media.isNotEmpty()) {
@@ -1540,7 +1558,12 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                 onPageSelected(0)
             }
 
-            tryDeleteFileDirItem(fileDirItem, false, true) {
+            tryDeleteFileDirItem(fileDirItem, false, true) { success ->
+                if (!success) {
+                    showUndeletedMedium(medium, position)
+                    return@tryDeleteFileDirItem
+                }
+
                 mIgnoredPaths.remove(fileDirItem.path)
                 if (media.isEmpty()) {
                     deleteDirectoryIfEmpty()

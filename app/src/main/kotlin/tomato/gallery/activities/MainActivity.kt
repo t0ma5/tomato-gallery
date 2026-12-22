@@ -696,11 +696,16 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
                     val pathsToDelete = ArrayList<String>()
                     itemsToDelete.mapTo(pathsToDelete) { it.path }
 
-                    movePathsInRecycleBin(pathsToDelete) {
+                    val binPaths = ArrayList<String>()
+                    movePathsInRecycleBin(pathsToDelete, binPaths) {
                         if (it) {
-                            deleteFilteredFileDirItems(itemsToDelete, folders)
+                            deleteFilteredFileDirItems(itemsToDelete, folders, binPaths)
                         } else {
                             toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                            // the grid may have dropped the folders already, bring them back
+                            runOnUiThread {
+                                refreshItems()
+                            }
                         }
                     }
                 } else {
@@ -710,9 +715,10 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
         }
     }
 
-    private fun deleteFilteredFileDirItems(fileDirItems: ArrayList<FileDirItem>, folders: ArrayList<File>) {
+    // [binPaths] are the bin copies of [fileDirItems], when they were moved to the recycle bin first
+    private fun deleteFilteredFileDirItems(fileDirItems: ArrayList<FileDirItem>, folders: ArrayList<File>, binPaths: ArrayList<String>? = null) {
         val OTGPath = config.OTGPath
-        deleteFiles(fileDirItems) {
+        val onSettled = {
             runOnUiThread {
                 refreshItems()
             }
@@ -727,6 +733,24 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
                         .forEach {
                             tryDeleteFileDirItem(it.toFileDirItem(this), true, true)
                         }
+                }
+            }
+        }
+
+        deleteFiles(fileDirItems) { success ->
+            if (binPaths == null) {
+                if (!success) {
+                    toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                }
+                onSettled()
+            } else {
+                // an original that could not be deleted gets its bin copy rolled back
+                val originals = fileDirItems.map { it.path }
+                settleRecycleBinMove(originals, binPaths) {
+                    if (originals.any { path -> getDoesFilePathExist(path, OTGPath) }) {
+                        toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                    }
+                    onSettled()
                 }
             }
         }

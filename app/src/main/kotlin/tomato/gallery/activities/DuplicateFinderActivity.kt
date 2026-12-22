@@ -136,7 +136,14 @@ class DuplicateFinderActivity : SimpleActivity() {
         }
     }
 
-    private fun deleteExtras(paths: ArrayList<String>, onDone: (ok: Boolean) -> Unit) {
+    private fun deleteExtras(extras: ArrayList<String>, onDone: (ok: Boolean) -> Unit) {
+        // a group stays listed after a partly failed delete, skip what that delete already removed
+        val paths = ArrayList(extras.filter { getDoesFilePathExist(it) })
+        if (paths.isEmpty()) {
+            onDone(true)
+            return
+        }
+
         val items = ArrayList(paths.map { FileDirItem(it, it.substringAfterLast('/')) })
         if (shouldUseSystemTrash()) {
             trashPathsWithSystem(paths) { ok ->
@@ -148,9 +155,19 @@ class DuplicateFinderActivity : SimpleActivity() {
             return
         }
         if (config.useRecycleBin && !config.tempSkipRecycleBin) {
-            movePathsInRecycleBin(paths) { ok ->
+            val binPaths = ArrayList<String>()
+            movePathsInRecycleBin(paths, binPaths) { ok ->
                 if (ok) {
-                    deleteFiles(items) { deleted -> onDone(deleted) }
+                    deleteFiles(items) {
+                        // an original that could not be deleted gets its bin copy rolled back
+                        settleRecycleBinMove(paths, binPaths) {
+                            val allDeleted = paths.none { path -> getDoesFilePathExist(path) }
+                            if (!allDeleted) {
+                                toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                            }
+                            onDone(allDeleted)
+                        }
+                    }
                 } else {
                     toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
                     onDone(false)
@@ -158,6 +175,9 @@ class DuplicateFinderActivity : SimpleActivity() {
             }
         } else {
             deleteFiles(items) { deleted ->
+                if (!deleted) {
+                    toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                }
                 ensureBackgroundThread {
                     paths.forEach { onPathDeleted(it) }
                 }

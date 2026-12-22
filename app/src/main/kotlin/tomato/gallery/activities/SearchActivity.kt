@@ -317,27 +317,45 @@ class SearchActivity : SimpleActivity(), MediaOperationsListener {
         }
 
         if (config.useRecycleBin && !skipRecycleBin && !filtered.first().path.startsWith(recycleBinPath)) {
+            val originals = filtered.map { it.path } as ArrayList<String>
             val binPaths = ArrayList<String>()
-            movePathsInRecycleBin(filtered.map { it.path } as ArrayList<String>, binPaths) {
+            movePathsInRecycleBin(originals, binPaths) {
                 if (it) {
-                    deleteFilteredFiles(filtered) {
-                        showRecycleBinUndo(binPaths) { refreshItems() }
+                    // an original that could not be deleted gets its bin copy rolled back
+                    val settle = {
+                        settleRecycleBinMove(originals, binPaths) { undoable ->
+                            val someStayed = originals.any { path -> getDoesFilePathExist(path) }
+                            runOnUiThread {
+                                if (someStayed) {
+                                    refreshItems()
+                                }
+                                showRecycleBinUndo(undoable) { refreshItems() }
+                            }
+                        }
+                    }
+                    deleteFilteredFiles(filtered, onFailed = settle) {
+                        settle()
                     }
                 } else {
                     toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                    // the grid already dropped every selected item, bring them back
+                    runOnUiThread {
+                        refreshItems()
+                    }
                 }
             }
         } else {
             val deletingItems = resources.getQuantityString(com.simplemobiletools.commons.R.plurals.deleting_items, filtered.size, filtered.size)
             toast(deletingItems)
-            deleteFilteredFiles(filtered)
+            deleteFilteredFiles(filtered, onFailed = { refreshItems() })
         }
     }
 
-    private fun deleteFilteredFiles(filtered: ArrayList<FileDirItem>, onDeleted: (() -> Unit)? = null) {
+    private fun deleteFilteredFiles(filtered: ArrayList<FileDirItem>, onFailed: (() -> Unit)? = null, onDeleted: (() -> Unit)? = null) {
         deleteFiles(filtered) {
             if (!it) {
                 toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
+                onFailed?.invoke()
                 return@deleteFiles
             }
 
