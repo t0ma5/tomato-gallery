@@ -1,3 +1,7 @@
+• Three-dot menus open below the top bar and fit their text
+• Videos with sound pause your music; unplugging headphones pauses the video
+• A background refresh keeps your selection
+• Storage access fix for Android 10
 • Emptying the Recycle Bin no longer shows a false error
 • A failed delete in Search, folders or duplicates leaves no second copy in the bin
 • Viewer: a photo that couldn't be deleted comes back, with an error

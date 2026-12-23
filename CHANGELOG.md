@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version 1.5.1 *(2026-12-24)*
 
 - Three-dot menus open below the top bar, fit their longest line and have more padding
 - Android 10: ask for the storage access that still works there, which should fix empty albums
@@ -13,9 +13,6 @@
 - Other apps can no longer change the gallery's colors and icon through the old shared theme broadcast
 - Folder and media cache is written by one thread instead of one thread per folder
 - Removed unused phone and contacts code, old editor strings and old store screenshots
-
-## Version 1.5.1 *(2026-12-23)*
-
 - Emptying the Recycle Bin no longer shows "unknown error" after it worked
 - Search, folder delete and the duplicate finder: a file that could not be deleted no longer leaves a second copy in the Recycle Bin
 - Viewer: a photo that could not be deleted comes back in its place with an error, also with random sorting

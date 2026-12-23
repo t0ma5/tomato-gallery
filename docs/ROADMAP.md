@@ -3,9 +3,9 @@
 Open maintenance items, merged on 2026-12-24 from the audits of 12.09, 24.10 and 06.12.2026. Codes in brackets are the ids of the 06.12 audit.
 Remove an item when it is done. Line numbers are left out on purpose: search for the names.
 
-## Check on a phone first
+## Watch after 1.5.1
 
-These changes were made without a build:
+The build was tried on one phone and worked. These points were not confirmed one by one:
 
 - Overflow menus: position, width, and rows with checkboxes, under a normal bar and under the search bar. The offsets assume a 64dp bar.
 - Android 10 (API 29): albums fill after a fresh install.
