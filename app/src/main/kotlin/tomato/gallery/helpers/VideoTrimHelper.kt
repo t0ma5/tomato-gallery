@@ -14,6 +14,7 @@ import com.simplemobiletools.commons.extensions.getParentPath
 import com.simplemobiletools.commons.extensions.rescanPaths
 import com.simplemobiletools.commons.helpers.ensureBackgroundThread
 import tomato.gallery.extensions.addPathToDB
+import tomato.gallery.extensions.logQuietly
 import java.io.File
 
 @UnstableApi
@@ -36,7 +37,8 @@ object VideoTrimHelper {
             isCancelled = true
             try {
                 transformer?.cancel()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
             transformer = null
             tempFile.delete()

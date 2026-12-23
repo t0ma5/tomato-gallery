@@ -64,6 +64,7 @@ import tomato.gallery.activities.ViewPagerActivity
 import tomato.gallery.adapters.PortraitPhotosAdapter
 import tomato.gallery.databinding.PagerPhotoItemBinding
 import tomato.gallery.extensions.config
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.mediumExtra
 import tomato.gallery.extensions.sendFakeClick
 import tomato.gallery.helpers.*
@@ -339,7 +340,8 @@ class PhotoFragment : ViewPagerFragment() {
                 if (context != null) {
                     Glide.with(requireContext()).clear(binding.gesturesView)
                 }
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
 
@@ -678,7 +680,8 @@ class PhotoFragment : ViewPagerFragment() {
                     }
                 }
             })
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 
@@ -1114,7 +1117,8 @@ class PhotoFragment : ViewPagerFragment() {
                     exif2.getTag(ExifInterface.TAG_ORIENTATION)?.getValueAsInt(defaultOrientation)
                 } ?: defaultOrientation
             }
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         } catch (ignored: OutOfMemoryError) {
         }
         return orient

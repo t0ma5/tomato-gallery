@@ -56,6 +56,7 @@ import tomato.gallery.extensions.openEditor
 import tomato.gallery.extensions.setupEdgeToEdge
 import tomato.gallery.extensions.exifUriForPath
 import tomato.gallery.extensions.jpegBytesNearSize
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.peekJpegQuality
 import tomato.gallery.extensions.saveRotatedImageToFile
 import tomato.gallery.extensions.writeExif
@@ -508,7 +509,8 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
                         } else {
                             setImageUriAsync(uri)
                         }
-                    } catch (_: IllegalArgumentException) {
+                    } catch (e: IllegalArgumentException) {
+                        e.logQuietly()
                     }
                 }
             }
@@ -866,6 +868,7 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
                 oldExif = ExifInterface(inputStream!!)
             }
         } catch (e: Exception) {
+            e.logQuietly()
         } finally {
             inputStream?.close()
         }
@@ -1768,7 +1771,8 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
         val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
         try {
             android.graphics.BitmapFactory.decodeFile(path, options)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
         val srcPixels = if (options.outWidth > 0 && options.outHeight > 0) {
             options.outWidth.toLong() * options.outHeight.toLong()

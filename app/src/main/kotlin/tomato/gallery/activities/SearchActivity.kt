@@ -162,7 +162,8 @@ class SearchActivity : SimpleActivity(), MediaOperationsListener {
                     handleGridSpacing(grouped)
                     getMediaAdapter()?.updateMedia(grouped)
                 }
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }

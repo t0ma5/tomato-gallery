@@ -141,7 +141,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                 if (binding.viewPager.isFakeDragging) {
                     try {
                         binding.viewPager.endFakeDrag()
-                    } catch (_: Exception) {
+                    } catch (e: Exception) {
+                        e.logQuietly()
                     }
                 }
             }
@@ -649,7 +650,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                 if (binding.viewPager.isFakeDragging) {
                     try {
                         binding.viewPager.endFakeDrag()
-                    } catch (_: Exception) {
+                    } catch (e: Exception) {
+                        e.logQuietly()
                     }
                 }
             }
@@ -714,7 +716,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
             if (binding.viewPager.isFakeDragging) {
                 try {
                     binding.viewPager.endFakeDrag()
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
             if (mMediaFiles.isNotEmpty() && !isDestroyed) {
@@ -1277,6 +1280,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                     }
                 }).submit(requestedWidth, requestedHeight)
         } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 
@@ -1701,6 +1705,7 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
                     val orientation = exif.getAttributeInt(ExifInterface.TAG_ORIENTATION, -1)
                     flipSides = orientation == ExifInterface.ORIENTATION_ROTATE_90 || orientation == ExifInterface.ORIENTATION_ROTATE_270
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
                 val resolution = applicationContext.getResolution(pathToLoad) ?: return@ensureBackgroundThread
                 val width = if (flipSides) resolution.y else resolution.x
@@ -1742,7 +1747,8 @@ class ViewPagerActivity : SimpleActivity(), ViewPager.OnPageChangeListener, View
         if (binding.viewPager.isFakeDragging) {
             try {
                 binding.viewPager.endFakeDrag()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }

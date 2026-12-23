@@ -412,6 +412,7 @@ open class PhotoVideoActivity : SimpleActivity(), ViewPagerFragment.FragmentList
                 return cursor.moveToFirst()
             }
         } catch (e: Exception) {
+            e.logQuietly()
         }
 
         return false

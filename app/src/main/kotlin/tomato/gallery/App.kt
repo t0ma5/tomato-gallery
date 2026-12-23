@@ -12,6 +12,7 @@ import okhttp3.Response
 import tomato.gallery.extensions.migrateDarkBackgroundColor
 import tomato.gallery.extensions.migrateLegacyRecycleBin
 import java.io.File
+import tomato.gallery.extensions.logQuietly
 
 class App : Application() {
     override fun onCreate() {
@@ -36,7 +37,8 @@ class App : Application() {
         ensureBackgroundThread {
             try {
                 File(cacheDir, "motion_photos").deleteRecursively()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }

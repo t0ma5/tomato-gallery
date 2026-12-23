@@ -59,7 +59,6 @@ class DirectoryAdapter(
     private var animateGifs = config.animateGifs
     private var cropThumbnails = config.cropThumbnails
     private var groupDirectSubfolders = config.groupDirectSubfolders
-    private var currentDirectoriesHash = dirs.hashCode()
     private var lockedFolderPaths = ArrayList<String>()
     private var isDragAndDropping = false
     private var startReorderDragListener: StartReorderDragListener? = null
@@ -75,6 +74,13 @@ class DirectoryAdapter(
         setupDragListener(true)
         fillLockedFolders()
     }
+
+    // without the database id, which differs between a cached and a fresh load. Declared after the locked folders are known.
+    private val snapshot = ListSnapshot(
+        dirs,
+        keyOf = { it.path },
+        contentOf = { 31 * it.copy(id = null).hashCode() + lockedFolderPaths.contains(it.path).hashCode() }
+    )
 
     override fun getActionMenuId() = R.menu.cab_directories
 
@@ -420,8 +426,8 @@ class DirectoryAdapter(
                         notifyItemRemoved(it)
                     }
 
-                    currentDirectoriesHash = newDirs.hashCode()
                     dirs = newDirs
+                    snapshot.reset(newDirs)
 
                     finishActMode()
                     listener?.updateDirectories(newDirs)
@@ -503,7 +509,7 @@ class DirectoryAdapter(
             config.removePinnedFolders(getSelectedPaths().toHashSet())
         }
 
-        currentDirectoriesHash = 0
+        snapshot.invalidate()
         pinnedFolders = config.pinnedFolders
         listener?.recheckPinnedFolders()
     }
@@ -775,13 +781,14 @@ class DirectoryAdapter(
     }
 
     fun updateDirs(newDirs: ArrayList<Directory>) {
-        val directories = newDirs.clone() as ArrayList<Directory>
-        if (directories.hashCode() != currentDirectoriesHash) {
-            currentDirectoriesHash = directories.hashCode()
-            dirs = directories
-            fillLockedFolders()
-            notifyDataSetChanged()
-            finishActMode()
+        dirs = newDirs.clone() as ArrayList<Directory>
+        fillLockedFolders()
+        if (snapshot.update(dirs, recyclerView, this)) {
+            if (isDragAndDropping) {
+                finishActMode()
+            } else {
+                pruneSelection()
+            }
         }
     }
 

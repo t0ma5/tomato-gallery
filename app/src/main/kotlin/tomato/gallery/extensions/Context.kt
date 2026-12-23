@@ -145,7 +145,8 @@ fun Context.migrateLegacyRecycleBin() {
         try {
             legacyStorage.copyRecursively(File(dest, "storage"), true)
             legacyStorage.deleteRecursively()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 }
@@ -483,7 +484,8 @@ fun Context.getNoMediaFoldersSync(): ArrayList<String> {
                 }
             } while (cursor.moveToNext())
         }
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     } finally {
         cursor?.close()
     }
@@ -513,7 +515,8 @@ fun Context.rescanFolderMediaSync(path: String) {
                             deleteDBPath(mediumPath)
                         }
                     }
-                } catch (ignored: Exception) {
+                } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         }.execute()
@@ -704,6 +707,7 @@ fun Context.tryLoadingWithPicasso(path: String, view: MySquareImageView, cropThu
 
         builder.into(view)
     } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -717,7 +721,8 @@ fun Context.getCachedDirectories(
     ensureBackgroundThread {
         try {
             Process.setThreadPriority(Process.THREAD_PRIORITY_MORE_FAVORABLE)
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
 
         val directories = try {
@@ -821,7 +826,8 @@ fun Context.getCachedMedia(path: String, getVideosOnly: Boolean = false, getImag
             try {
                 val currMedia = mediaDB.getMediaFromPath(it)
                 media.addAll(currMedia)
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
 
@@ -868,11 +874,13 @@ fun Context.getCachedMedia(path: String, getVideosOnly: Boolean = false, getImag
                         mediaToDelete.filter { it.isFavorite }.forEach {
                             favoritesDB.deleteFavoritePath(it.path)
                         }
-                    } catch (ignored: Exception) {
+                    } catch (e: Exception) {
+                        e.logQuietly()
                     }
                 }
             }.start()
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 }
@@ -883,7 +891,8 @@ fun Context.removeInvalidDBDirectories(dirs: ArrayList<Directory>? = null) {
     dirsToCheck.filter { !it.areFavorites() && !it.isRecycleBin() && !getDoesFilePathExist(it.path, OTGPath) && it.path != config.tempFolderPath }.forEach {
         try {
             directoryDB.deleteDirPath(it.path)
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 }
@@ -904,19 +913,23 @@ fun Context.onPathMoved(oldPath: String, newPath: String) {
     val newParentPath = newPath.getParentPath()
     try {
         mediaDB.updateMedium(oldPath = oldPath, newParentPath = newParentPath, newFilename = newFilename, newFullPath = newPath)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         favoritesDB.updateFavorite(newFilename = newFilename, newFullPath = newPath, newParentPath = newParentPath, oldPath = oldPath)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         tagsDB.updatePath(oldPath = oldPath, newPath = newPath)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         dateTakensDB.updatePath(oldPath = oldPath, newPath = newPath, newFilename = newFilename, newParentPath = newParentPath)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -931,7 +944,8 @@ fun Context.onPathDeleted(path: String) {
         val binKey = path.replaceFirst(recycleBinPath, RECYCLE_BIN)
         try {
             tagsDB.deleteTagsForPath(binKey)
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
         return
     }
@@ -940,15 +954,18 @@ fun Context.onPathDeleted(path: String) {
     }
     try {
         favoritesDB.deleteFavoritePath(path)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         tagsDB.deleteTagsForPath(path)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         dateTakensDB.deletePath(path)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -965,23 +982,28 @@ fun Context.onFolderMoved(oldFolder: String, newFolder: String) {
     }
     try {
         mediaDB.updateFolderPrefix(oldPrefix, newPrefix)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         favoritesDB.updateFolderPrefix(oldPrefix, newPrefix)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         tagsDB.updateFolderPrefix(oldPrefix, newPrefix)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         dateTakensDB.updateFolderPrefix(oldPrefix, newPrefix)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     try {
         directoryDB.updateFolderPrefix(oldPrefix, newPrefix)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
     moveFolderProtection(oldFolder.trimEnd('/'), newFolder.trimEnd('/'))
 }
@@ -1003,7 +1025,8 @@ fun Context.moveFolderProtection(oldFolder: String, newFolder: String) {
             cfg.addFolderProtection(movedPath, cfg.getFolderProtectionHash(lockedPath), cfg.getFolderProtectionType(lockedPath))
             cfg.removeFolderProtection(lockedPath)
         }
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -1033,7 +1056,8 @@ fun Context.updateDBDirectory(directory: Directory) {
             directory.types,
             directory.sortValue
         )
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -1063,7 +1087,8 @@ fun Context.updateFavoriteLocal(path: String, isFavorite: Boolean): Boolean {
     } catch (e: Exception) {
         try {
             toast(com.simplemobiletools.commons.R.string.unknown_error_occurred)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
         false
     }
@@ -1094,7 +1119,8 @@ fun Context.deleteDBPath(path: String) {
 fun Context.deleteMediumWithPath(path: String) {
     try {
         mediaDB.deleteMediumPath(path)
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -1163,7 +1189,8 @@ fun Context.parseFileChannel(path: String, fc: FileChannel, level: Int, start: L
 
             fc.position(newEnd)
         }
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -1193,7 +1220,8 @@ fun Context.addPathToDB(path: String) {
             )
 
             mediaDB.insert(medium)
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 }
@@ -1311,7 +1339,8 @@ fun Context.getFileDateTaken(path: String): Long {
                 return cursor.getLongValue(Images.Media.DATE_TAKEN)
             }
         }
-    } catch (ignored: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 
     return 0L

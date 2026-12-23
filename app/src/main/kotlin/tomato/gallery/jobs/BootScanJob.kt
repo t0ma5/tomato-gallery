@@ -7,6 +7,7 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 import com.simplemobiletools.commons.helpers.ensureBackgroundThread
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.updateDirectoryPath
 import tomato.gallery.helpers.MediaFetcher
 
@@ -20,7 +21,8 @@ class BootScanJob : JobService() {
                 .build()
             try {
                 context.getSystemService(JobScheduler::class.java)?.schedule(info)
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }

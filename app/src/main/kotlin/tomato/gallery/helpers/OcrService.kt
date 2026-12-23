@@ -14,6 +14,7 @@ import android.os.Messenger
 import android.os.Process
 import android.os.RemoteException
 import com.simplemobiletools.commons.helpers.ensureBackgroundThread
+import tomato.gallery.extensions.logQuietly
 
 class OcrService : Service() {
     private val incoming = Messenger(Handler(Looper.getMainLooper()) { msg ->
@@ -45,7 +46,8 @@ class OcrService : Service() {
             }
             try {
                 replyTo?.send(reply)
-            } catch (_: RemoteException) {
+            } catch (e: RemoteException) {
+                e.logQuietly()
             }
             // keep the process (and the loaded models) warm for a while, then give the native memory back
             idleHandler.removeCallbacks(idleKill)

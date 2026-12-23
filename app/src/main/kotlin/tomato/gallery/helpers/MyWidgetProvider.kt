@@ -20,6 +20,7 @@ import tomato.gallery.activities.MediaActivity
 import tomato.gallery.extensions.config
 import tomato.gallery.extensions.directoryDB
 import tomato.gallery.extensions.getFolderNameFromPath
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.widgetsDB
 import tomato.gallery.models.Widget
 
@@ -57,7 +58,8 @@ class MyWidgetProvider : AppWidgetProvider() {
                     setupAppOpenIntent(context, views, android.R.id.background, it)
                     try {
                         appWidgetManager.updateAppWidget(it.widgetId, views)
-                    } catch (ignored: Exception) {
+                    } catch (e: Exception) {
+                        e.logQuietly()
                     }
                     return@forEach
                 }
@@ -66,7 +68,8 @@ class MyWidgetProvider : AppWidgetProvider() {
                     setupAppOpenIntent(context, views, android.R.id.background, it)
                     try {
                         appWidgetManager.updateAppWidget(it.widgetId, views)
-                    } catch (ignored: Exception) {
+                    } catch (e: Exception) {
+                        e.logQuietly()
                     }
                     return@forEach
                 }
@@ -96,13 +99,15 @@ class MyWidgetProvider : AppWidgetProvider() {
                         .get()
                     views.setImageViewBitmap(R.id.widget_imageview, image)
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
 
                 setupAppOpenIntent(context, views, android.R.id.background, it)
 
                 try {
                     appWidgetManager.updateAppWidget(it.widgetId, views)
-                } catch (ignored: Exception) {
+                } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         }

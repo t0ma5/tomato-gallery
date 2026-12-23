@@ -460,7 +460,8 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
                     handleGridSpacing(grouped)
                     getMediaAdapter()?.updateMedia(grouped)
                 }
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }
@@ -687,6 +688,7 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
                     gotMedia(newMedia, false)
                     pruneStaleMediaCache(oldMedia, newMedia)
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         }
@@ -752,7 +754,8 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
         ensureBackgroundThread {
             try {
                 directoryDB.deleteDirPath(mPath)
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }
@@ -953,7 +956,8 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
                         try {
                             WallpaperManager.getInstance(applicationContext).setBitmap(resource)
                             setResult(Activity.RESULT_OK)
-                        } catch (ignored: IOException) {
+                        } catch (e: IOException) {
+                            e.logQuietly()
                         }
 
                         finish()
@@ -1061,12 +1065,7 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
             // the DB now matches this fetch, the next refresh only writes what changed since
             mCachedRowKeys = media.filterIsInstance<Medium>().associateTo(HashMap()) { it.path to it.cacheRowKey() }
             if (mediaToInsert.isNotEmpty()) {
-                Thread {
-                    try {
-                        mediaDB.insertAll(mediaToInsert)
-                    } catch (e: Exception) {
-                    }
-                }.start()
+                CacheWriter.run { mediaDB.insertAll(mediaToInsert) }
             }
         }
     }

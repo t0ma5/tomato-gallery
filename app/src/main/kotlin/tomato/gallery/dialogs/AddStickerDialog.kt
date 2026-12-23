@@ -15,6 +15,7 @@ import com.simplemobiletools.commons.activities.BaseSimpleActivity
 import com.simplemobiletools.commons.extensions.getAlertDialogBuilder
 import com.simplemobiletools.commons.extensions.setupDialogStuff
 import tomato.gallery.R
+import tomato.gallery.extensions.logQuietly
 
 class AddStickerDialog(val activity: BaseSimpleActivity, val callback: (emoji: String) -> Unit) {
     companion object {
@@ -104,7 +105,8 @@ class AddStickerDialog(val activity: BaseSimpleActivity, val callback: (emoji: S
                 sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
             }
             sheet.show()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 }

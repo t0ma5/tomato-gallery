@@ -823,7 +823,8 @@ class SettingsActivity : SimpleActivity() {
                         size
                     }
                 }
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
 
             runOnUiThread {

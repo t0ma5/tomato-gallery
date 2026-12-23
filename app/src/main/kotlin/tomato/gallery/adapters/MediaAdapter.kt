@@ -59,7 +59,12 @@ class MediaAdapter(
     private var rotatedImagePaths = ArrayList<String>()
     private var loadImageInstantly = false
     private var delayHandler = Handler(Looper.getMainLooper())
-    private var currentMediaHash = media.hashCode()
+    // without the database id and the grid column: they differ between a cached and a fresh load, and nothing draws them
+    private val snapshot = ListSnapshot(
+        media,
+        keyOf = { (it as? Medium)?.path ?: it },
+        contentOf = { (it as? Medium)?.copy(id = null, gridPosition = 0)?.hashCode() ?: it.hashCode() }
+    )
     private val hasOTGConnected = activity.hasOTGConnected()
 
     private var scrollHorizontally = config.scrollHorizontally
@@ -766,7 +771,7 @@ class MediaAdapter(
                 listener?.tryDeleteFiles(fileDirItems, skipRecycleBin)
                 listener?.updateMediaGridDecoration(media)
                 removeSelectedItems(positions)
-                currentMediaHash = media.hashCode()
+                snapshot.reset(media)
             }
         }
     }
@@ -817,13 +822,10 @@ class MediaAdapter(
     }
 
     fun updateMedia(newMedia: ArrayList<ThumbnailItem>) {
-        val thumbnailItems = newMedia.clone() as ArrayList<ThumbnailItem>
-        if (thumbnailItems.hashCode() != currentMediaHash) {
-            currentMediaHash = thumbnailItems.hashCode()
-            media = thumbnailItems
+        media = newMedia.clone() as ArrayList<ThumbnailItem>
+        if (snapshot.update(media, recyclerView, this)) {
             enableInstantLoad()
-            notifyDataSetChanged()
-            finishActMode()
+            pruneSelection()
         }
     }
 

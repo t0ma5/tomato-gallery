@@ -20,6 +20,7 @@ import com.simplemobiletools.commons.helpers.isPiePlus
 import tomato.gallery.R
 import tomato.gallery.extensions.addPathToDB
 import tomato.gallery.extensions.config
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.onPathDeleted
 import tomato.gallery.extensions.updateDirectoryPath
 import tomato.gallery.helpers.AppLock
@@ -150,14 +151,16 @@ open class SimpleActivity : BaseSimpleActivity() {
         try {
             contentResolver.registerContentObserver(Images.Media.EXTERNAL_CONTENT_URI, true, observer)
             contentResolver.registerContentObserver(Video.Media.EXTERNAL_CONTENT_URI, true, observer)
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 
     protected fun unregisterFileUpdateListener() {
         try {
             contentResolver.unregisterContentObserver(observer)
-        } catch (ignored: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 

@@ -12,6 +12,7 @@ import com.awxkee.jxlcoder.JxlCoder
 import com.simplemobiletools.commons.extensions.*
 import com.simplemobiletools.commons.helpers.ensureBackgroundThread
 import tomato.gallery.extensions.config
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.helpers.*
 import tomato.gallery.models.Medium
 import java.io.File
@@ -194,7 +195,8 @@ abstract class ViewPagerFragment : Fragment() {
             if (exif.getLatLong(latLon)) {
                 result = "${latLon[0]},  ${latLon[1]}"
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
 
         val altitude = try {

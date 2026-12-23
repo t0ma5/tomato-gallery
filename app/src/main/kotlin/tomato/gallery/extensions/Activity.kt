@@ -99,7 +99,8 @@ fun Activity.updateFavorite(path: String, isFavorite: Boolean) {
         if (isMediaStoreUri(uri) && isSupportedForFavorite(contentResolver, uri)) {
             updateFavoriteInMediaStore(uri, isFavorite)
         }
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -119,7 +120,8 @@ private fun Activity.updateFavoriteInMediaStore(uri: Uri, isFavorite: Boolean) {
             }
             contentResolver.update(uri, values, null, null)
         }
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -770,7 +772,8 @@ private fun BaseSimpleActivity.undoRecycleBinCopy(source: String) {
         File(recycleBinPath, row.path.removePrefix(RECYCLE_BIN)).delete()
         mediaDB.updateDeleted(source, 0, row.path)
         tagsDB.updatePath(oldPath = row.path, newPath = source)
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -869,11 +872,13 @@ fun BaseSimpleActivity.restoreRecycleBinPaths(paths: ArrayList<String>, callback
             } finally {
                 try {
                     inputStream?.close()
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    e.logQuietly()
                 }
                 try {
                     out?.close()
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
 
@@ -892,7 +897,8 @@ fun BaseSimpleActivity.restoreRecycleBinPaths(paths: ArrayList<String>, callback
                     newFullPath = destination
                 )
                 tagsDB.updatePath(oldPath = binKey, newPath = destination)
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
             newPaths.add(destination)
 
@@ -924,7 +930,8 @@ private fun BaseSimpleActivity.tryDeleteDestinationQuietly(path: String) {
         if (file.exists() && !file.delete() && getDoesFilePathExist(path)) {
             getSomeDocumentFile(path)?.delete()
         }
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -1271,7 +1278,8 @@ private fun BaseSimpleActivity.copyExifWithoutOrientation(sourcePath: String, de
         val sourceExif = getFileInputStreamSync(sourcePath)?.use { ExifInterface(it) } ?: return
         val destExif = ExifInterface(destPath)
         sourceExif.copyNonDimensionAttributesTo(destExif)
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -1558,7 +1566,8 @@ fun BaseSimpleActivity.copyFile(source: String, destination: String): Boolean {
     } finally {
         try {
             inputStream?.close()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
         try {
             out?.close()
@@ -1737,7 +1746,8 @@ fun BaseSimpleActivity.resizeImage(oldPath: String, newPath: String, size: Point
             if (oldExif != null) {
                 try {
                     oldExif.copyNonDimensionAttributesTo(ExifInterface(tmpFile.absolutePath))
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
             replaceFileSafely(tmpFile.absolutePath, newPath)
@@ -1789,6 +1799,7 @@ fun Activity.getShortcutImage(tmb: String, drawable: Drawable, callback: () -> U
         try {
             (drawable as LayerDrawable).setDrawableByLayerId(R.id.shortcut_image, builder.get())
         } catch (e: Exception) {
+            e.logQuietly()
         }
 
         runOnUiThread {

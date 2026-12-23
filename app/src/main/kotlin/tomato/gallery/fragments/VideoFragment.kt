@@ -39,6 +39,7 @@ import tomato.gallery.extensions.VIDEO_AUDIO_ATTRIBUTES
 import tomato.gallery.extensions.config
 import tomato.gallery.extensions.getFriendlyMessage
 import tomato.gallery.extensions.hasNavBar
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.mediumExtra
 import tomato.gallery.extensions.mute
 import tomato.gallery.extensions.parseFileChannel
@@ -611,7 +612,8 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
                     mIsPanorama = true
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         } catch (_: OutOfMemoryError) {
         }
     }

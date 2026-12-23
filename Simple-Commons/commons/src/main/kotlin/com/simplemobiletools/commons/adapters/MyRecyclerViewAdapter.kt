@@ -282,6 +282,26 @@ abstract class MyRecyclerViewAdapter(val activity: BaseSimpleActivity, val recyc
         actMode?.finish()
     }
 
+    // after a refresh: keep what is still in the list selected, leave the selection mode only if nothing is
+    protected fun pruneSelection() {
+        if (actMode == null) {
+            return
+        }
+
+        selectedKeys.removeAll { key ->
+            val position = getItemKeyPosition(key)
+            position == -1 || !getIsItemSelectable(position)
+        }
+
+        if (selectedKeys.isEmpty()) {
+            finishActMode()
+        } else {
+            lastLongPressedItem = -1
+            updateTitle()
+            actMode?.invalidate()
+        }
+    }
+
     fun updateTextColor(textColor: Int) {
         this.textColor = textColor
         notifyDataSetChanged()

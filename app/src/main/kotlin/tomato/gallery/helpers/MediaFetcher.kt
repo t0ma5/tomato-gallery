@@ -529,6 +529,7 @@ class MediaFetcher(val context: Context) {
 
                 media[parent]?.add(medium)
             } catch (e: Exception) {
+                e.logQuietly()
             }
         }
 
@@ -625,6 +626,7 @@ class MediaFetcher(val context: Context) {
                         dateTakens["$folder/$name"] = dateTaken
                     }
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         }
@@ -664,6 +666,7 @@ class MediaFetcher(val context: Context) {
                         dateTakens[path] = dateTaken
                     }
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
 
@@ -673,6 +676,7 @@ class MediaFetcher(val context: Context) {
                 dateTakens[it.fullPath] = it.taken
             }
         } catch (e: Exception) {
+            e.logQuietly()
         }
 
         return dateTakens
@@ -698,6 +702,7 @@ class MediaFetcher(val context: Context) {
                         lastModifieds["$folder/$name"] = lastModified
                     }
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         }
@@ -723,9 +728,11 @@ class MediaFetcher(val context: Context) {
                         lastModifieds[path] = lastModified
                     }
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         } catch (e: Exception) {
+            e.logQuietly()
         }
 
         return lastModifieds
@@ -751,6 +758,7 @@ class MediaFetcher(val context: Context) {
                         sizes["$folder/$name"] = size
                     }
                 } catch (e: Exception) {
+                    e.logQuietly()
                 }
             }
         }

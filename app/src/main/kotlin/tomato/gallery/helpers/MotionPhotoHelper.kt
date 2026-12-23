@@ -13,6 +13,7 @@ import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.charset.Charset
 import java.util.UUID
+import tomato.gallery.extensions.logQuietly
 
 /**
  * Describes the embedded video inside a Motion Photo / Micro Video file.
@@ -99,7 +100,8 @@ object MotionPhotoHelper {
                     file.delete()
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            e.logQuietly()
         }
     }
 

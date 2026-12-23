@@ -144,7 +144,8 @@ fun ExifInterface.copyNonDimensionAttributesTo(destination: ExifInterface) {
 
     try {
         destination.saveAttributes()
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }
 
@@ -169,6 +170,7 @@ fun Context.writeExif(exif: ExifInterface?, uri: Uri?) {
             val destExif = ExifInterface(File(path).absolutePath)
             exif.copyNonDimensionAttributesTo(destExif)
         }
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        e.logQuietly()
     }
 }

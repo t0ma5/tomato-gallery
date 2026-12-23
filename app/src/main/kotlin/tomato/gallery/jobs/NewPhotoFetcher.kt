@@ -19,6 +19,7 @@ import com.simplemobiletools.commons.extensions.getParentPath
 import com.simplemobiletools.commons.extensions.getStringValue
 import com.simplemobiletools.commons.helpers.ensureBackgroundThread
 import tomato.gallery.extensions.addPathToDB
+import tomato.gallery.extensions.logQuietly
 import tomato.gallery.extensions.updateDirectoryPath
 
 // based on https://developer.android.com/reference/android/app/job/JobInfo.Builder.html#addTriggerContentUri(android.app.job.JobInfo.TriggerContentUri)
@@ -50,7 +51,8 @@ class NewPhotoFetcher : JobService() {
 
             try {
                 context.getSystemService(JobScheduler::class.java)?.schedule(build())
-            } catch (ignored: Exception) {
+            } catch (e: Exception) {
+                e.logQuietly()
             }
         }
     }
@@ -90,7 +92,8 @@ class NewPhotoFetcher : JobService() {
                                     addPathToDB(path)
                                 }
                             }
-                        } catch (ignored: Exception) {
+                        } catch (e: Exception) {
+                            e.logQuietly()
                         }
                     }
                 }
