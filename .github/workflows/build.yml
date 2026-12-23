@@ -16,6 +16,11 @@ on:
     branches:
       - master
   workflow_dispatch:
+    inputs:
+      arm64_only:
+        description: Build only the arm64-v8a APK (quicker, for testing)
+        type: boolean
+        default: true
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -95,7 +100,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           chmod +x gradlew
-          ./gradlew assembleFossRelease --stacktrace --no-daemon
+          ./gradlew assembleFossRelease -PlocalArm64=${{ inputs.arm64_only == true }} --stacktrace --no-daemon
 
       - name: Remove signing key
         if: always()
@@ -104,6 +109,8 @@ jobs:
       - name: Name APK Tomato-Gallery_<version>-FOSS-<abi>
         if: github.event_name != 'pull_request'
         id: apk
+        env:
+          ARM64_ONLY: ${{ inputs.arm64_only == true }}
         run: |
           VERSION=$(grep -oP 'app-version-versionName = "\K[^"]+' gradle/libs.versions.toml)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -116,9 +123,11 @@ jobs:
             cp "$src" "dist/Tomato-Gallery_${VERSION}-FOSS-${abi}.apk"
           }
           copy_abi arm64-v8a
-          copy_abi armeabi-v7a
-          copy_abi x86_64
-          copy_abi universal
+          if [ "$ARM64_ONLY" != "true" ]; then
+            copy_abi armeabi-v7a
+            copy_abi x86_64
+            copy_abi universal
+          fi
           ls -l dist
 
       - name: Upload APK artifact
