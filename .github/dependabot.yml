@@ -1,7 +1,10 @@
 version: 2
 updates:
+  # the vendored Commons has its own version catalog
   - package-ecosystem: "gradle"
-    directory: "/"
+    directories:
+      - "/"
+      - "/Simple-Commons"
     schedule:
       interval: "weekly"
 

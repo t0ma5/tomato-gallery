@@ -38,12 +38,12 @@ If build locally always use the same github key, always update the readme with n
 When you add a user-visible feature:
 
 1. Add a bullet under **New features in this fork** in `README.md` (keep groups short: Edit, Formats, Organize, Private, No nags).
-2. Add the same item to the `body:` of Publish GitHub Release in `.github/workflows/build.yml`.
+2. Add the same item to the top section of `RELEASE_NOTES.md`. At release time that section is titled `## New in <version>`.
 3. Add it to `CHANGELOG.md` and `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 
-Every GitHub Release **must** include a user-facing change list in `body:`, in the same numbered style as 6.30. Do not ship a tag with only auto-generated git notes. Keep `generate_release_notes: true` if you want the commit log underneath, but the numbered list is required.
+Every GitHub Release **must** include a user-facing change list, in the same numbered style as 6.30. CI takes the `## New in <version>` section from `RELEASE_NOTES.md`, shows only that one, and fails the build if it is missing. Do not ship a tag with only auto-generated git notes. Keep `generate_release_notes: true` if you want the commit log underneath, but the numbered list is required.
 
-The `body:` starts directly with `## New in <version>`. No preamble above it: no APK/ABI list, no applicationId, no "Version x (versionCode y)" line, no tomato.simple.gallery uninstall warning, no "Notes below roll up" line. Add the new section on top of the older `## New in ...` sections:
+The section starts directly with `## New in <version>`. No preamble above it: no APK/ABI list, no applicationId, no "Version x (versionCode y)" line, no tomato.simple.gallery uninstall warning, no "Notes below roll up" line. Add the new section on top of the older `## New in ...` sections in the file:
 
 ```
 ## New in <version>

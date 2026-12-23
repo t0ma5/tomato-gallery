@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Three-dot menus open below the top bar, fit their longest line and have more padding
+- Android 10: ask for the storage access that still works there, which should fix empty albums
+- Videos with sound pause other audio and stop when headphones are unplugged; muted videos leave music alone
+- Videos next to the visible one release their decoder after a swipe
+- A background refresh keeps the selection and redraws only the tiles that changed
+- Editor filters no longer need a native library, so the editor opens on x86_64 systems with 16 KB pages
+- No error on photos whose GPS data is hidden from the app
+- A missing database migration can no longer silently clear favorites and tags
+- Other apps can no longer change the gallery's colors and icon through the old shared theme broadcast
+- Folder and media cache is written by one thread instead of one thread per folder
+- Removed unused phone and contacts code, old editor strings and old store screenshots
+
 ## Version 1.5.1 *(2026-12-23)*
 
 - Emptying the Recycle Bin no longer shows "unknown error" after it worked
