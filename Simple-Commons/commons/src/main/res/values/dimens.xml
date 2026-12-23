@@ -60,6 +60,9 @@
     <dimen name="cab_popup_menu_min_width">168dp</dimen>
     <dimen name="cab_item_min_width">85dp</dimen>
     <dimen name="popup_menu_elevation">4dp</dimen>
+    <!-- the 48dp button ends 8dp above the edge of the 64dp bar, plus a 4dp gap -->
+    <dimen name="popup_menu_vertical_offset">12dp</dimen>
+    <dimen name="popup_menu_horizontal_offset">-8dp</dimen>
     <dimen name="divider_height">2px</dimen>
     
     <dimen name="contact_grid_item_max_size">100dp</dimen>
