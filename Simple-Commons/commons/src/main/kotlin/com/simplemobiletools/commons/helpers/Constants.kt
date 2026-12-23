@@ -10,8 +10,6 @@ import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.StringRes
 import com.simplemobiletools.commons.R
 import com.simplemobiletools.commons.extensions.normalizeString
-import com.simplemobiletools.commons.models.contacts.LocalContact
-import com.simplemobiletools.commons.overloads.times
 
 const val EXTERNAL_STORAGE_PROVIDER_AUTHORITY = "com.android.externalstorage.documents"
 const val EXTRA_SHOW_ADVANCED = "android.content.extra.SHOW_ADVANCED"
@@ -28,10 +26,7 @@ const val IS_FROM_GALLERY = "is_from_gallery"
 const val BROADCAST_REFRESH_MEDIA = "com.simplemobiletools.REFRESH_MEDIA"
 const val REFRESH_PATH = "refresh_path"
 const val IS_CUSTOMIZING_COLORS = "is_customizing_colors"
-const val BLOCKED_NUMBERS_EXPORT_DELIMITER = ","
-const val BLOCKED_NUMBERS_EXPORT_EXTENSION = ".txt"
 const val NOMEDIA = ".nomedia"
-const val YOUR_ALARM_SOUNDS_MIN_ID = 1000
 const val SHOW_FAQ_BEFORE_MAIL = "show_faq_before_mail"
 const val CHOPPED_LIST_DEFAULT_SIZE = 50
 const val SAVE_DISCARD_PROMPT_INTERVAL = 1000L
@@ -39,10 +34,7 @@ const val SD_OTG_PATTERN = "^/storage/[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$"
 const val SD_OTG_SHORT = "^[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$"
 const val KEY_PHONE = "phone"
 const val KEY_MAILTO = "mailto"
-const val CONTACT_ID = "contact_id"
 const val IS_PRIVATE = "is_private"
-const val SMT_PRIVATE = "smt_private"   // used at the contact source of local contacts hidden from other apps
-const val FIRST_GROUP_ID = 10000L
 const val MD5 = "MD5"
 const val SHORT_ANIMATION_DURATION = 150L
 val DARK_GREY = 0xFF333333.toInt()
@@ -137,7 +129,6 @@ const val USE_SAME_SNOOZE = "use_same_snooze"
 const val SNOOZE_TIME = "snooze_delay"
 const val VIBRATE_ON_BUTTON_PRESS = "vibrate_on_button_press"
 const val YOUR_ALARM_SOUNDS = "your_alarm_sounds"
-const val SILENT = "silent"
 const val OTG_PARTITION = "otg_partition_2"
 const val IS_USING_MODIFIED_APP_ICON = "is_using_modified_app_icon"
 const val INITIAL_WIDGET_HEIGHT = "initial_widget_height"
@@ -210,15 +201,10 @@ const val OTHER = "OTHER"
 const val PREF = "PREF"
 const val MAIN = "MAIN"
 const val FAX = "FAX"
-const val WORK_FAX = "WORK;FAX"
-const val HOME_FAX = "HOME;FAX"
 const val PAGER = "PAGER"
 const val MOBILE = "MOBILE"
 
-// IMs not supported by Ez-vcard
-const val HANGOUTS = "Hangouts"
 const val QQ = "QQ"
-const val JABBER = "Jabber"
 
 // licenses
 internal const val LICENSE_KOTLIN = 1L
@@ -280,16 +266,12 @@ const val SORT_BY_DATE_TAKEN = 8
 const val SORT_BY_EXTENSION = 16
 const val SORT_BY_PATH = 32
 const val SORT_BY_NUMBER = 64
-const val SORT_BY_FIRST_NAME = 128
-const val SORT_BY_MIDDLE_NAME = 256
-const val SORT_BY_SURNAME = 512
 const val SORT_DESCENDING = 1024
 const val SORT_BY_TITLE = 2048
 const val SORT_BY_ARTIST = 4096
 const val SORT_BY_DURATION = 8192
 const val SORT_BY_RANDOM = 16384
 const val SORT_USE_NUMERIC_VALUE = 32768
-const val SORT_BY_FULL_NAME = 65536
 const val SORT_BY_CUSTOM = 131072
 const val SORT_BY_DATE_CREATED = 262144
 
@@ -426,21 +408,6 @@ val appIconColorStrings = arrayListOf(
     ".Grey_black"
 )
 
-// most app icon colors from md_app_icon_colors with reduced alpha
-// used at showing contact placeholders without image
-val letterBackgroundColors = arrayListOf(
-    0xCCD32F2F,
-    0xCCC2185B,
-    0xCC1976D2,
-    0xCC0288D1,
-    0xCC0097A7,
-    0xCC00796B,
-    0xCC388E3C,
-    0xCC689F38,
-    0xCCF57C00,
-    0xCCE64A19
-)
-
 // view types
 const val VIEW_TYPE_GRID = 1
 const val VIEW_TYPE_LIST = 2
@@ -488,21 +455,6 @@ fun isTiramisuPlus() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 fun isUpsideDownCakePlus() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
-fun getDateFormats() = arrayListOf(
-    "--MM-dd",
-    "yyyy-MM-dd",
-    "yyyyMMdd",
-    "yyyy.MM.dd",
-    "yy-MM-dd",
-    "yyMMdd",
-    "yy.MM.dd",
-    "yy/MM/dd",
-    "MM-dd",
-    "MMdd",
-    "MM/dd",
-    "MM.dd"
-)
-
 fun getDateFormatsWithYear() = arrayListOf(
     DATE_FORMAT_FOUR,
     DATE_FORMAT_NINE,
@@ -528,8 +480,6 @@ fun getConflictResolution(resolutions: LinkedHashMap<String, Int>, path: String)
 val proPackages = arrayListOf("draw", "gallery", "filemanager", "contacts", "notes", "calendar")
 
 fun mydebug(message: String) = Log.e("DEBUG", message)
-
-fun getQuestionMarks(size: Int) = ("?," * size).trimEnd(',')
 
 fun getFilePlaceholderDrawables(context: Context): HashMap<String, Drawable> {
     val fileDrawables = HashMap<String, Drawable>()
@@ -583,9 +533,6 @@ fun getFilePlaceholderDrawables(context: Context): HashMap<String, Drawable> {
     return fileDrawables
 }
 
-const val FIRST_CONTACT_ID = 1000000
-const val DEFAULT_FILE_NAME = "contacts.vcf"
-
 // visible fields filtering
 const val SHOW_PREFIX_FIELD = 1
 const val SHOW_FIRST_NAME_FIELD = 2
@@ -609,54 +556,12 @@ const val DEFAULT_EMAIL_TYPE = ContactsContract.CommonDataKinds.Email.TYPE_HOME
 const val DEFAULT_PHONE_NUMBER_TYPE = ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE
 const val DEFAULT_ADDRESS_TYPE = ContactsContract.CommonDataKinds.StructuredPostal.TYPE_HOME
 const val DEFAULT_EVENT_TYPE = ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY
-const val DEFAULT_ORGANIZATION_TYPE = ContactsContract.CommonDataKinds.Organization.TYPE_WORK
-const val DEFAULT_WEBSITE_TYPE = ContactsContract.CommonDataKinds.Website.TYPE_HOMEPAGE
 const val DEFAULT_IM_TYPE = ContactsContract.CommonDataKinds.Im.PROTOCOL_SKYPE
-const val DEFAULT_MIMETYPE = ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE
 
-// contact photo changes
-const val PHOTO_ADDED = 1
-const val PHOTO_REMOVED = 2
-const val PHOTO_CHANGED = 3
 const val PHOTO_UNCHANGED = 4
 
 const val ON_CLICK_CALL_CONTACT = 1
 const val ON_CLICK_VIEW_CONTACT = 2
 const val ON_CLICK_EDIT_CONTACT = 3
-
-// apps with special handling
-const val TELEGRAM_PACKAGE = "org.telegram.messenger"
-const val SIGNAL_PACKAGE = "org.thoughtcrime.securesms"
-const val WHATSAPP_PACKAGE = "com.whatsapp"
-const val VIBER_PACKAGE = "com.viber.voip"
-const val THREEMA_PACKAGE = "ch.threema.app"
-
-const val SOCIAL_VOICE_CALL = 0
-const val SOCIAL_VIDEO_CALL = 1
-const val SOCIAL_MESSAGE = 2
-
-fun getEmptyLocalContact() = LocalContact(
-    0,
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    null,
-    "",
-    ArrayList(),
-    ArrayList(),
-    ArrayList(),
-    0,
-    ArrayList(),
-    "",
-    ArrayList(),
-    "",
-    "",
-    ArrayList(),
-    ArrayList(),
-    null
-)
 
 fun getProperText(text: String, shouldNormalize: Boolean) = if (shouldNormalize) text.normalizeString() else text

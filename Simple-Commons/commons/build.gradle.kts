@@ -2,8 +2,6 @@ plugins {
     alias(libs.plugins.library)
     alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.kotlinCompose)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.parcelize)
     `maven-publish`
 }
@@ -14,9 +12,6 @@ android {
     defaultConfig {
         minSdk = libs.versions.app.build.minimumSDK.get().toInt()
         vectorDrawables.useSupportLibrary = true
-        ksp {
-            arg("room.schemaLocation", "$projectDir/schemas")
-        }
     }
 
     buildTypes {
@@ -47,8 +42,7 @@ android {
             "-opt-in=kotlin.RequiresOptIn",
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
             "-opt-in=androidx.compose.material.ExperimentalMaterialApi",
-            "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
-            "-Xcontext-receivers"
+            "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi"
         )
     }
 
@@ -70,22 +64,18 @@ publishing.publications {
 }
 
 dependencies {
-    implementation(libs.kotlinx.serialization.json)
     api(libs.kotlin.immutable.collections)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.biometric.ktx)
-    implementation(libs.ez.vcard)
-
 
     implementation(libs.bundles.lifecycle)
     implementation(libs.bundles.compose)
     implementation(libs.compose.view.binding)
     debugImplementation(libs.bundles.compose.preview)
 
-    api(libs.joda.time)
     api(libs.recyclerView.fastScroller)
     api(libs.reprint)
     api(libs.rtl.viewpager)
@@ -96,8 +86,4 @@ dependencies {
     api(libs.gson)
 
     api(libs.glide)
-    ksp(libs.glide.compiler)
-
-    api(libs.bundles.room)
-    ksp(libs.androidx.room.compiler)
 }

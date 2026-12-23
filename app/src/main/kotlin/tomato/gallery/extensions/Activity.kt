@@ -59,6 +59,7 @@ import tomato.gallery.helpers.JpegQuality
 import tomato.gallery.helpers.JpegTransform
 import tomato.gallery.helpers.MetadataStripper
 import tomato.gallery.helpers.RECYCLE_BIN
+import tomato.gallery.helpers.RecycleBinPlan
 import tomato.gallery.helpers.REQUEST_FAVORITE_SYSTEM
 import tomato.gallery.helpers.REQUEST_SYSTEM_TRASH
 import tomato.gallery.helpers.getPermissionToRequest

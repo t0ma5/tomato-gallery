@@ -9,13 +9,6 @@
 -keep public class * extends java.lang.Exception
 
 -keep class android.support.v7.widget.SearchView { *; }
--keep class com.simplemobiletools.commons.models.PhoneNumber { *; }
-
-# Joda
--dontwarn org.joda.convert.**
--dontwarn org.joda.time.**
--keep class org.joda.time.** { *; }
--keep interface org.joda.time.** { *; }
 
 -keep public class * implements com.bumptech.glide.module.GlideModule
 -keep public class * extends com.bumptech.glide.module.AppGlideModule
