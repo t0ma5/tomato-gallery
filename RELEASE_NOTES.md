@@ -6,15 +6,16 @@ The build stops if that section is missing. Newest first.
 ## New in 1.5.1
 
 1. **Menus** — The three-dot menu opens below the top bar instead of covering it, is only as wide as its longest line, and has more room around the text.
-2. **Android 10** — Photos and videos are read with the storage access that Android 10 still allows, which should fix empty albums.
-3. **Video** — Playing a video with sound pauses your music, and unplugging headphones pauses the video. Muted and silent videos leave the music alone. Videos you swiped past give their decoder back.
-4. **Selection** — A background refresh no longer ends your selection or flashes every thumbnail.
-5. **Editor filters** — Same five filters, new code. The editor no longer crashes on x86_64 systems with 16 KB memory pages.
-6. **Location** — Photos whose GPS data is hidden from the app no longer cause an error in details, properties or Show on map.
-7. **Safer data** — An app update can no longer silently clear favorites and tags. Other apps can no longer change the gallery's colors and icon.
-8. **Empty Recycle Bin** — Emptying the bin no longer shows "unknown error" after it worked.
-9. **Failed deletes** — When a file can't be deleted from Search, a folder delete or the duplicate finder, its Recycle Bin copy is removed again, so the photo no longer ends up in both places. Folder delete and the duplicate finder now show an error too.
-10. **Viewer** — A photo that couldn't be deleted comes back in its place with an error instead of staying hidden, also with random sorting.
+2. **Settings** — The text on the Settings screen is bigger on phones.
+3. **Android 10** — Photos and videos are read with the storage access that Android 10 still allows, which should fix empty albums.
+4. **Video** — Playing a video with sound pauses your music, and unplugging headphones pauses the video. Muted and silent videos leave the music alone. Videos you swiped past give their decoder back.
+5. **Selection** — A background refresh no longer ends your selection or flashes every thumbnail.
+6. **Editor filters** — Same five filters, new code. The editor no longer crashes on x86_64 systems with 16 KB memory pages.
+7. **Location** — Photos whose GPS data is hidden from the app no longer cause an error in details, properties or Show on map.
+8. **Safer data** — An app update can no longer silently clear favorites and tags. Other apps can no longer change the gallery's colors and icon.
+9. **Empty Recycle Bin** — Emptying the bin no longer shows "unknown error" after it worked.
+10. **Failed deletes** — When a file can't be deleted from Search, a folder delete or the duplicate finder, its Recycle Bin copy is removed again, so the photo no longer ends up in both places. Folder delete and the duplicate finder now show an error too.
+11. **Viewer** — A photo that couldn't be deleted comes back in its place with an error instead of staying hidden, also with random sorting.
 
 ## New in 1.5
 

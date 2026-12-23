@@ -3,6 +3,7 @@
 ## Version 1.5.1 *(2026-12-24)*
 
 - Three-dot menus open below the top bar, fit their longest line and have more padding
+- Settings: bigger text on phones (16 sp)
 - Android 10: ask for the storage access that still works there, which should fix empty albums
 - Videos with sound pause other audio and stop when headphones are unplugged; muted videos leave music alone
 - Videos next to the visible one release their decoder after a swipe

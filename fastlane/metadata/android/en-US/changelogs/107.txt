@@ -1,4 +1,5 @@
 • Three-dot menus open below the top bar and fit their text
+• Bigger text in Settings
 • Videos with sound pause your music; unplugging headphones pauses the video
 • A background refresh keeps your selection
 • Storage access fix for Android 10

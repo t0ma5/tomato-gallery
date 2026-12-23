@@ -22,4 +22,17 @@
         <item name="android:letterSpacing">-0.02</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
+
+    <!-- The Settings screen only: the parents are shared with the widget setup and some dialogs -->
+    <style name="SettingsCheckboxStyle.Screen" parent="@style/SettingsCheckboxStyle">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+    </style>
+
+    <style name="SettingsTextLabelStyle.Screen" parent="@style/SettingsTextLabelStyle">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+    </style>
+
+    <style name="SettingsTextValueStyle.Screen" parent="@style/SettingsTextValueStyle">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+    </style>
 </resources>

@@ -43,7 +43,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_color_customization_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/customize_colors"
@@ -71,7 +71,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_use_english"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/use_english_language" />
@@ -86,14 +86,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_language_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/language" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_language"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_language_label"
@@ -109,7 +109,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_change_date_time_format"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/change_date_and_time_format" />
@@ -124,14 +124,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_file_loading_priority_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/file_loading_priority" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_file_loading_priority"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_file_loading_priority_label"
@@ -147,7 +147,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_manage_included_folders"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/manage_included_folders" />
@@ -163,7 +163,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_change_selected_photos"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/change_selected_photos" />
@@ -178,7 +178,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_manage_excluded_folders"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/manage_excluded_folders" />
@@ -193,7 +193,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_manage_hidden_folders"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/manage_hidden_folders" />
@@ -208,7 +208,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_hidden_items"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_hidden_items" />
@@ -223,7 +223,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_search_all_files"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/search_all_files" />
@@ -249,7 +249,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_autoplay_videos"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/autoplay_videos" />
@@ -264,7 +264,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_remember_last_video_position"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/remember_last_video_position" />
@@ -279,7 +279,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_loop_videos"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/loop_videos" />
@@ -294,7 +294,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_open_videos_on_separate_screen"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/open_videos_on_separate_screen" />
@@ -309,14 +309,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_on_video_tap_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/on_video_tap" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_on_video_tap"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_on_video_tap_label"
@@ -332,7 +332,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_video_gestures"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_video_gestures" />
@@ -358,7 +358,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_crop_thumbnails"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/crop_thumbnails" />
@@ -373,7 +373,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_animate_gifs"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/animate_gifs" />
@@ -388,7 +388,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_filenames"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_filenames" />
@@ -403,7 +403,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_file_thumbnail_style_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/file_thumbnail_style" />
@@ -418,14 +418,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_folder_thumbnail_style_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/folder_thumbnail_style" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_folder_thumbnail_style"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_folder_thumbnail_style_label"
@@ -452,7 +452,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_scroll_horizontally"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/scroll_thumbnails_horizontally" />
@@ -467,7 +467,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_enable_pull_to_refresh"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/enable_pull_to_refresh" />
@@ -493,7 +493,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_max_brightness"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/max_brightness" />
@@ -508,7 +508,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_ultra_hdr_rendering"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/render_ultra_hdr_photos" />
@@ -523,7 +523,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_black_background"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/black_background_at_fullscreen" />
@@ -538,7 +538,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_hide_system_ui"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/hide_system_ui_at_fullscreen" />
@@ -553,7 +553,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_instant_change"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_instant_change" />
@@ -568,7 +568,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_keep_screen_on_fullscreen_photos"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/keep_screen_on_fullscreen_photos" />
@@ -583,7 +583,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_photo_gestures"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_photo_gestures" />
@@ -598,7 +598,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_down_gesture"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_down_gesture" />
@@ -613,7 +613,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_notch"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_notch" />
@@ -628,14 +628,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_screen_rotation_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/screen_rotation_by" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_screen_rotation"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_screen_rotation_label"
@@ -662,7 +662,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_zooming_images"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_deep_zooming_images" />
@@ -677,7 +677,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_rotating_with_gestures"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_rotating_gestures" />
@@ -692,7 +692,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_highest_quality"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_highest_quality" />
@@ -707,7 +707,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_allow_one_to_one_zoom"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/allow_one_to_one_zoom" />
@@ -733,7 +733,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_extended_details"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_extended_details" />
@@ -748,7 +748,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_hide_extended_details"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/hide_extended_details" />
@@ -763,7 +763,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_manage_extended_details"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/manage_extended_details" />
@@ -789,7 +789,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_app_password_protection"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/password_protect_whole_app" />
@@ -804,7 +804,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_hidden_item_password_protection"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/password_protect_hidden_items" />
@@ -819,7 +819,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_excluded_item_password_protection"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/password_protect_excluded" />
@@ -834,7 +834,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_file_deletion_password_protection"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/password_protect_file_deletion" />
@@ -860,7 +860,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_delete_empty_folders"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/delete_empty_folders" />
@@ -875,7 +875,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_keep_last_modified"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/keep_last_modified" />
@@ -890,7 +890,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_stack_media"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/stack_similar_files" />
@@ -905,7 +905,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_strip_on_share"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/strip_metadata_on_share" />
@@ -920,7 +920,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_skip_delete_confirmation"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/skip_delete_confirmation" />
@@ -946,7 +946,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_bottom_actions_checkbox"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_at_bottom" />
@@ -961,7 +961,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_manage_bottom_actions"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/manage_bottom_actions" />
@@ -987,7 +987,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_use_recycle_bin"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/move_items_into_recycle_bin" />
@@ -1002,7 +1002,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_use_system_trash"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/use_system_trash" />
@@ -1017,7 +1017,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_recycle_bin"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_recycle_bin" />
@@ -1032,7 +1032,7 @@
 
                 <com.simplemobiletools.commons.views.MyAppCompatCheckbox
                     android:id="@+id/settings_show_recycle_bin_last"
-                    style="@style/SettingsCheckboxStyle"
+                    style="@style/SettingsCheckboxStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/show_recycle_bin_last" />
@@ -1047,14 +1047,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_empty_recycle_bin_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/empty_recycle_bin" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_empty_recycle_bin_size"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_empty_recycle_bin_label"
@@ -1081,14 +1081,14 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_clear_cache_label"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/clear_cache" />
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_clear_cache_size"
-                    style="@style/SettingsTextValueStyle"
+                    style="@style/SettingsTextValueStyle.Screen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/settings_clear_cache_label"
@@ -1104,7 +1104,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_export_favorites"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/export_favorite_paths" />
@@ -1119,7 +1119,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_import_favorites"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/import_favorite_paths" />
@@ -1134,7 +1134,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_export"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/export_settings" />
@@ -1149,7 +1149,7 @@
 
                 <com.simplemobiletools.commons.views.MyTextView
                     android:id="@+id/settings_import"
-                    style="@style/SettingsTextLabelStyle"
+                    style="@style/SettingsTextLabelStyle.Screen"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/import_settings" />
