@@ -1,6 +1,8 @@
 package tomato.gallery.extensions
 
 import android.content.Context
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackException.ERROR_CODE_DECODER_INIT_FAILED
 import androidx.media3.common.PlaybackException.ERROR_CODE_DECODING_FAILED
@@ -12,6 +14,11 @@ import androidx.media3.common.PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALF
 import androidx.media3.common.PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED
 import androidx.media3.common.Player
 import tomato.gallery.R
+
+val VIDEO_AUDIO_ATTRIBUTES: AudioAttributes = AudioAttributes.Builder()
+    .setUsage(C.USAGE_MEDIA)
+    .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+    .build()
 
 fun Player.mute() {
     volume = 0f

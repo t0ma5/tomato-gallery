@@ -9,7 +9,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import tomato.gallery.interfaces.*
 import tomato.gallery.models.*
 
-@Database(entities = [Directory::class, Medium::class, Widget::class, DateTaken::class, Favorite::class, MediaTag::class], version = 11)
+internal const val GALLERY_DB_VERSION = 11
+
+@Database(entities = [Directory::class, Medium::class, Widget::class, DateTaken::class, Favorite::class, MediaTag::class], version = GALLERY_DB_VERSION)
 abstract class GalleryDatabase : RoomDatabase() {
 
     abstract fun DirectoryDao(): DirectoryDao
@@ -33,14 +35,10 @@ abstract class GalleryDatabase : RoomDatabase() {
                 synchronized(GalleryDatabase::class) {
                     if (db == null) {
                         db = Room.databaseBuilder(context.applicationContext, GalleryDatabase::class.java, "gallery.db")
-                            .fallbackToDestructiveMigration()
-                            .addMigrations(MIGRATION_4_5)
-                            .addMigrations(MIGRATION_5_6)
-                            .addMigrations(MIGRATION_6_7)
-                            .addMigrations(MIGRATION_7_8)
-                            .addMigrations(MIGRATION_8_9)
-                            .addMigrations(MIGRATION_9_10)
-                            .addMigrations(MIGRATION_10_11)
+                            // only versions that predate the migrations may be wiped: a forgotten migration
+                            // must fail loudly instead of silently deleting favorites and tags
+                            .fallbackToDestructiveMigrationFrom(true, 1, 2, 3)
+                            .addMigrations(*MIGRATIONS)
                             .build()
                     }
                 }
@@ -95,5 +93,9 @@ abstract class GalleryDatabase : RoomDatabase() {
                 database.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_media_tags_full_path_tag` ON `media_tags` (`full_path`, `tag`)")
             }
         }
+
+        internal val MIGRATIONS = arrayOf(
+            MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11
+        )
     }
 }

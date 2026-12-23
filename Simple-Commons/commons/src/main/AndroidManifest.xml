@@ -56,15 +56,5 @@
             android:enableOnBackInvokedCallback="true"
             android:exported="false"
             android:label="@string/manage_blocked_numbers" />
-
-        <receiver
-            android:name=".receivers.SharedThemeReceiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.simplemobiletools.commons.SHARED_THEME_ACTIVATED" />
-                <action android:name="com.simplemobiletools.commons.SHARED_THEME_UPDATED" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

@@ -35,6 +35,7 @@ import tomato.gallery.R
 import tomato.gallery.activities.PanoramaActivity
 import tomato.gallery.activities.VideoActivity
 import tomato.gallery.databinding.PagerVideoItemBinding
+import tomato.gallery.extensions.VIDEO_AUDIO_ATTRIBUTES
 import tomato.gallery.extensions.config
 import tomato.gallery.extensions.getFriendlyMessage
 import tomato.gallery.extensions.hasNavBar
@@ -89,6 +90,17 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
             if (mIsPlaying || mExoPlayer?.playWhenReady == true) {
                 mTimerHandler.postDelayed(this, 1000)
             }
+        }
+    }
+
+    // pages next to the visible one stay alive, so give their decoder back once the swipe has settled
+    private val mReleaseHiddenPlayerRunnable = Runnable {
+        if (!mIsFragmentVisible && mExoPlayer != null) {
+            if (videoEnded()) {
+                mPositionAtPause = 0L
+            }
+            releaseExoPlayer()
+            binding.videoPreview.beVisible()
         }
     }
 
@@ -334,9 +346,13 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
         super.setMenuVisibility(menuVisible)
         if (mIsFragmentVisible && !menuVisible) {
             pauseVideo()
+            mTimerHandler.postDelayed(mReleaseHiddenPlayerRunnable, HIDDEN_PLAYER_RELEASE_DELAY)
         }
 
         mIsFragmentVisible = menuVisible
+        if (menuVisible) {
+            mTimerHandler.removeCallbacks(mReleaseHiddenPlayerRunnable)
+        }
         if (mWasFragmentInit && menuVisible && mConfig.autoplayVideos && !mConfig.openVideosOnSeparateScreen) {
             playVideo()
         }
@@ -448,12 +464,7 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
                 }
                 setPlaybackSpeed(mConfig.playbackSpeed)
                 setMediaSource(mediaSource)
-                setAudioAttributes(
-                    AudioAttributes
-                        .Builder()
-                        .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
-                        .build(), false
-                )
+                setHandleAudioBecomingNoisy(true)
                 prepare()
 
                 initListeners()
@@ -495,6 +506,13 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
                 when (playbackState) {
                     Player.STATE_READY -> videoPrepared()
                     Player.STATE_ENDED -> videoCompleted()
+                }
+            }
+
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, @Player.PlayWhenReadyChangeReason reason: Int) {
+                // another app took the sound, or the headphones were unplugged: the player stops by itself, the button must follow
+                if (!playWhenReady && mIsPlaying && reason != Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) {
+                    pauseVideo()
                 }
             }
 
@@ -960,6 +978,8 @@ class VideoFragment : ViewPagerFragment(), TextureView.SurfaceTextureListener, S
 
     private fun updatePlayerMuteState(showToast: Boolean = false) {
         val isMuted = mConfig.muteVideos
+        // a silent or muted video must not stop the music that is already playing
+        mExoPlayer?.setAudioAttributes(VIDEO_AUDIO_ATTRIBUTES, mHasAudio && !isMuted)
         if (mHasAudio) {
             if (isMuted) mExoPlayer?.mute() else mExoPlayer?.unmute()
         } else if (showToast && mWasVideoStarted) {

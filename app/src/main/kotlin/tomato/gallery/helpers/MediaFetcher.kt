@@ -758,55 +758,7 @@ class MediaFetcher(val context: Context) {
         return sizes
     }
 
-    fun sortMedia(media: ArrayList<Medium>, sorting: Int) {
-        if (sorting and SORT_BY_RANDOM != 0) {
-            media.shuffle()
-            return
-        }
-
-        // normalizeString() is slow (NFD + regex), compute each name key once instead of inside every compare
-        val nameKeys = if (sorting and SORT_BY_NAME != 0) {
-            val keys = java.util.IdentityHashMap<Medium, String>(media.size)
-            media.forEach { keys[it] = it.name.normalizeString().lowercase() }
-            keys
-        } else {
-            null
-        }
-        val alphanumericComparator = AlphanumericComparator()
-
-        media.sortWith { o1, o2 ->
-            o1 as Medium
-            o2 as Medium
-            var result = when {
-                sorting and SORT_BY_NAME != 0 && nameKeys != null -> {
-                    val key1 = nameKeys[o1] ?: o1.name.normalizeString().lowercase()
-                    val key2 = nameKeys[o2] ?: o2.name.normalizeString().lowercase()
-                    if (sorting and SORT_USE_NUMERIC_VALUE != 0) {
-                        alphanumericComparator.compare(key1, key2)
-                    } else {
-                        key1.compareTo(key2)
-                    }
-                }
-
-                sorting and SORT_BY_PATH != 0 -> {
-                    if (sorting and SORT_USE_NUMERIC_VALUE != 0) {
-                        AlphanumericComparator().compare(o1.path.lowercase(), o2.path.lowercase())
-                    } else {
-                        o1.path.lowercase().compareTo(o2.path.lowercase())
-                    }
-                }
-
-                sorting and SORT_BY_SIZE != 0 -> o1.size.compareTo(o2.size)
-                sorting and SORT_BY_DATE_MODIFIED != 0 -> o1.modified.compareTo(o2.modified)
-                else -> o1.taken.compareTo(o2.taken)
-            }
-
-            if (sorting and SORT_DESCENDING != 0) {
-                result *= -1
-            }
-            result
-        }
-    }
+    fun sortMedia(media: ArrayList<Medium>, sorting: Int) = MediaSorting.sort(media, sorting)
 
     fun groupMedia(media: ArrayList<Medium>, path: String): ArrayList<ThumbnailItem> {
         val pathToCheck = if (path.isEmpty()) SHOW_ALL else path
@@ -822,33 +774,7 @@ class MediaFetcher(val context: Context) {
             return thumbnailItems
         }
 
-        val mediumGroups = LinkedHashMap<String, ArrayList<Medium>>()
-        stacked.forEach {
-            val key = it.getGroupingKey(currentGrouping)
-            if (!mediumGroups.containsKey(key)) {
-                mediumGroups[key] = ArrayList()
-            }
-            mediumGroups[key]!!.add(it)
-        }
-
-        val sortDescending = currentGrouping and GROUP_DESCENDING != 0
-        val sorted = if (currentGrouping and GROUP_BY_LAST_MODIFIED_DAILY != 0 || currentGrouping and GROUP_BY_LAST_MODIFIED_MONTHLY != 0 ||
-            currentGrouping and GROUP_BY_DATE_TAKEN_DAILY != 0 || currentGrouping and GROUP_BY_DATE_TAKEN_MONTHLY != 0
-        ) {
-            mediumGroups.toSortedMap(if (sortDescending) compareByDescending {
-                it.toLongOrNull() ?: 0L
-            } else {
-                compareBy { it.toLongOrNull() ?: 0L }
-            })
-        } else {
-            mediumGroups.toSortedMap(if (sortDescending) compareByDescending { it } else compareBy { it })
-        }
-
-        mediumGroups.clear()
-        for ((key, value) in sorted) {
-            mediumGroups[key] = value
-        }
-
+        val mediumGroups = MediaSorting.group(stacked, currentGrouping)
         val today = formatDate(System.currentTimeMillis().toString(), true)
         val yesterday = formatDate((System.currentTimeMillis() - DAY_SECONDS * 1000).toString(), true)
         for ((key, value) in mediumGroups) {

@@ -329,13 +329,7 @@ open class VideoPlayerActivity : SimpleActivity(), SeekBar.OnSeekBarChangeListen
             .apply {
                 setMediaItem(MediaItem.fromUri(mUri!!))
                 setPlaybackSpeed(config.playbackSpeed)
-                setAudioAttributes(
-                    AudioAttributes
-                        .Builder()
-                        .setUsage(C.USAGE_MEDIA)
-                        .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
-                        .build(), true
-                )
+                setHandleAudioBecomingNoisy(true)
                 if (config.loopVideos) {
                     repeatMode = Player.REPEAT_MODE_ONE
                 }
@@ -363,6 +357,13 @@ open class VideoPlayerActivity : SimpleActivity(), SeekBar.OnSeekBarChangeListen
                 when (playbackState) {
                     Player.STATE_READY -> videoPrepared()
                     Player.STATE_ENDED -> videoCompleted()
+                }
+            }
+
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, @Player.PlayWhenReadyChangeReason reason: Int) {
+                // another app took the sound, or the headphones were unplugged: the player stops by itself, the button must follow
+                if (!playWhenReady && mIsPlaying && reason != Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) {
+                    pauseVideo()
                 }
             }
 
@@ -553,6 +554,8 @@ open class VideoPlayerActivity : SimpleActivity(), SeekBar.OnSeekBarChangeListen
 
     private fun updatePlayerMuteState(showToast: Boolean = false) {
         val isMuted = config.muteVideos
+        // a silent or muted video must not stop the music that is already playing
+        mExoPlayer?.setAudioAttributes(VIDEO_AUDIO_ATTRIBUTES, mHasAudio && !isMuted)
         if (mHasAudio) {
             if (isMuted) mExoPlayer?.mute() else mExoPlayer?.unmute()
         } else if (showToast && mWasVideoStarted) {

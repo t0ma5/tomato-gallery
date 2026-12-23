@@ -752,15 +752,9 @@ private fun Context.getRecycleBinMedium(source: String, binKey: String, internal
  */
 fun BaseSimpleActivity.settleRecycleBinMove(originals: List<String>, binPaths: List<String>, callback: (undoable: ArrayList<String>) -> Unit) {
     ensureBackgroundThread {
-        val undoable = ArrayList<String>()
-        originals.forEachIndexed { index, original ->
-            if (getDoesFilePathExist(original)) {
-                undoRecycleBinCopy(original)
-            } else {
-                binPaths.getOrNull(index)?.let { undoable.add(it) }
-            }
-        }
-        callback(undoable)
+        val plan = RecycleBinPlan.of(originals, binPaths) { getDoesFilePathExist(it) }
+        plan.rollBack.forEach { undoRecycleBinCopy(it) }
+        callback(plan.undoable)
     }
 }
 
