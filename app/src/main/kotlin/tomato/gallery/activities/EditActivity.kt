@@ -61,17 +61,12 @@ import tomato.gallery.extensions.saveRotatedImageToFile
 import tomato.gallery.extensions.writeExif
 import tomato.gallery.helpers.*
 import tomato.gallery.models.FilterItem
-import com.zomato.photofilters.imageprocessors.Filter
 import java.io.*
 import java.util.concurrent.Executors
 import kotlin.math.max
 
 class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener {
     companion object {
-        init {
-            System.loadLibrary("NativeImageProcessor")
-        }
-
         private const val TEMP_FOLDER_NAME = "images"
         private const val ASPECT_X = "aspectX"
         private const val ASPECT_Y = "aspectY"
@@ -737,10 +732,9 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
         // Don't clear the views here: the user can still cancel Save-as and keep editing.
         ensureBackgroundThread {
             try {
-                val original = getSourceBitmapForFilter()
-                currentFilter.processFilter(original)
+                val filtered = currentFilter.processFilter(getSourceBitmapForFilter())
                 runOnUiThread {
-                    saveEditedBitmap(original, showSavingToast = true)
+                    saveEditedBitmap(filtered, showSavingToast = true)
                 }
             } catch (e: OutOfMemoryError) {
                 toast(com.simplemobiletools.commons.R.string.out_of_memory_error)
@@ -904,7 +898,7 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
                             val bitmap = if (currentFilter == null) {
                                 usableWorkingBitmap() ?: getSourceBitmapForFilter()
                             } else {
-                                getSourceBitmapForFilter().also { currentFilter.filter.processFilter(it) }
+                                currentFilter.filter.processFilter(getSourceBitmapForFilter())
                             }
                             shareBitmapInBackground(bitmap)
                         } catch (e: Throwable) {
@@ -1437,9 +1431,9 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
                     filterThumbnailsManager.clearThumbs()
 
                     val noneLabel = getString(com.simplemobiletools.commons.R.string.none)
-                    filterThumbnailsManager.addThumb(FilterItem(bitmap, Filter(), noneLabel))
+                    filterThumbnailsManager.addThumb(FilterItem(bitmap, PhotoFilter(), noneLabel))
 
-                    FilterPack.getFilterPack(this).forEach {
+                    FilterPack.getFilterPack().forEach {
                         filterThumbnailsManager.addThumb(FilterItem(bitmap, it.filter, it.name))
                     }
 
@@ -2035,8 +2029,7 @@ class EditActivity : SimpleActivity(), CropImageView.OnCropImageCompleteListener
                     ) {
                         ensureBackgroundThread {
                             try {
-                                val filtered = Bitmap.createBitmap(source)
-                                currentFilter.filter.processFilter(filtered)
+                                val filtered = currentFilter.filter.processFilter(source.copy(Bitmap.Config.ARGB_8888, true))
                                 runOnUiThread {
                                     replaceWorkingBitmap(filtered)
                                     invalidateToolCaches()

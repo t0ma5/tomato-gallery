@@ -1816,7 +1816,12 @@ fun Activity.showFileOnMap(path: String) {
     }
 
     val latLon = FloatArray(2)
-    if (exif.getLatLong(latLon)) {
+    val hasLocation = try {
+        exif.getLatLong(latLon)
+    } catch (_: Exception) {
+        false   // without ACCESS_MEDIA_LOCATION the GPS tags are redacted and may not parse
+    }
+    if (hasLocation) {
         showLocationOnMap("${latLon[0]}, ${latLon[1]}")
     } else {
         toast(R.string.unknown_location)

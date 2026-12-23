@@ -189,11 +189,19 @@ abstract class ViewPagerFragment : Fragment() {
         var result = ""
         val latLon = FloatArray(2)
 
-        if (exif.getLatLong(latLon)) {
-            result = "${latLon[0]},  ${latLon[1]}"
+        // without ACCESS_MEDIA_LOCATION the GPS tags are redacted and may not parse
+        try {
+            if (exif.getLatLong(latLon)) {
+                result = "${latLon[0]},  ${latLon[1]}"
+            }
+        } catch (_: Exception) {
         }
 
-        val altitude = exif.getAltitude(0.0)
+        val altitude = try {
+            exif.getAltitude(0.0)
+        } catch (_: Exception) {
+            0.0
+        }
         if (altitude != 0.0) {
             result += ",  ${altitude}m"
         }

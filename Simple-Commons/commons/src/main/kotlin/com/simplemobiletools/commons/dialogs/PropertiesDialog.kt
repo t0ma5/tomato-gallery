@@ -118,13 +118,22 @@ class PropertiesDialog : BasePropertiesDialog {
                 }
 
                 val latLon = FloatArray(2)
-                if (exif.getLatLong(latLon)) {
+                val hasLocation = try {
+                    exif.getLatLong(latLon)
+                } catch (_: Exception) {
+                    false   // without ACCESS_MEDIA_LOCATION the GPS tags are redacted and may not parse
+                }
+                if (hasLocation) {
                     mActivity.runOnUiThread {
                         addProperty(R.string.gps_coordinates, "${latLon[0]}, ${latLon[1]}")
                     }
                 }
 
-                val altitude = exif.getAltitude(0.0)
+                val altitude = try {
+                    exif.getAltitude(0.0)
+                } catch (_: Exception) {
+                    0.0
+                }
                 if (altitude != 0.0) {
                     mActivity.runOnUiThread {
                         addProperty(R.string.altitude, "${altitude}m")

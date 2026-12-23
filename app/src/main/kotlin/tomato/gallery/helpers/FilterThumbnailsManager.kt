@@ -17,7 +17,7 @@ class FilterThumbnailsManager {
             if (src.isRecycled || src.width <= 0 || src.height <= 0) {
                 continue
             }
-            filterItem.bitmap = filterItem.filter.processFilter(Bitmap.createBitmap(src))
+            filterItem.bitmap = filterItem.filter.processFilter(src.copy(Bitmap.Config.ARGB_8888, true))
             processedThumbnails.add(filterItem)
         }
         return processedThumbnails
